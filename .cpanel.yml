@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/u2517194/ankasofia.com.tr/
+    - /bin/mkdir -p ${DEPLOYPATH}
+    - /bin/cp -R site/. $DEPLOYPATH
