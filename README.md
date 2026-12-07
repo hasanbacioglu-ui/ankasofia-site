@@ -14,7 +14,6 @@ assets/
   css/styles.css
   js/main.js
   img/logo.svg
-netlify.toml
 ```
 
 ## Yerelde Çalıştırma
@@ -27,16 +26,19 @@ npx serve .
 python -m http.server 8000
 ```
 
-## Netlify ile Yayınlama
+## Natro ile Yayınlama
 
-1. Netlify panelinde **Add new site → Import an existing project** seçin.
-2. GitHub hesabını bağlayıp `hasanbacioglu-ui/ankasofia-site` reposunu seçin.
-3. Build ayarları `netlify.toml` dosyasından otomatik okunur
-   (build command boş, publish dizini `.`).
-4. **Site configuration → Domain management** altında `ankasofia.com.tr`
-   ve `www.ankasofia.com.tr` alan adlarını ekleyin.
-5. Alan adı sağlayıcınızda DNS kayıtlarını Netlify'nin verdiği şekilde
-   tanımlayın (`A` kaydı → `75.2.60.5` veya `CNAME` → `<site>.netlify.app`).
-6. HTTPS sertifikası Netlify tarafından otomatik üretilir (Let's Encrypt).
+Site derleme gerektirmez; dosyalar olduğu gibi yüklenir.
 
-Sonrasında `main` dalına yapılan her push otomatik olarak yayına alınır.
+1. GitHub'dan güncel kodu indirin (Code → Download ZIP) ya da hazır
+   `ankasofia-site.zip` paketini kullanın.
+2. Natro panelinde ilgili hosting hesabının **Dosya Yöneticisi**'ni açın
+   (veya FTP ile bağlanın).
+3. `public_html` (bazı paketlerde `httpdocs`) dizinine dosyaları
+   çıkartın: `index.html` kökte olacak şekilde.
+4. `ankasofia.com.tr` alan adı bu hosting hesabına bağlıysa site hemen
+   yayına girer. SSL için Natro panelinden ücretsiz Let's Encrypt
+   sertifikası etkinleştirilebilir.
+
+Güncelleme akışı: GitHub'da değişiklik → ZIP indir → `public_html`
+üzerine yaz.
