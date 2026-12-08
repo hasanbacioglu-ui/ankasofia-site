@@ -3,84 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AnkaSofia IDE — Yapay Zekâ Destekli Kod Editörü</title>
-  <meta name="description" content="AnkaSofia IDE; planlama, tasarım ve geliştirmeyi tek çatı altında birleştiren yapay zekâ destekli yeni nesil kod editörüdür." />
-  <meta name="keywords" content="AnkaSofia, AnkaSofia IDE, AI kod editörü, yapay zekâ, IDE" />
-  <meta property="og:title" content="AnkaSofia IDE — Yapay Zekâ Destekli Kod Editörü" />
+  <title>AnkaSofia — Yapay Zekâ Destekli Geliştirme Ekosistemi</title>
+  <meta name="description" content="AnkaSofia; planlama, tasarım, kodlama ve dağıtımı tek çatı altında birleştiren yapay zekâ destekli geliştirme ekosistemi." />
+  <meta property="og:title" content="AnkaSofia — Yapay Zekâ Destekli Geliştirme Ekosistemi" />
   <meta property="og:description" content="Fikirden yayına: planla, tasarla, geliştir, tek tıkla dağıt." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
 
-  <!-- ===================== NAVBAR ===================== -->
+  <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
     <div class="nav-inner">
-      <a href="#" class="brand" aria-label="AnkaSofia ana sayfa">
-        <img src="assets/img/logo.svg" alt="AnkaSofia logo" class="brand-logo" />
+      <a href="#top" class="brand" aria-label="AnkaSofia ana sayfa">
+        <img src="assets/img/logo.svg" alt="AnkaSofia" class="brand-logo" />
         <span class="brand-name">AnkaSofia</span>
       </a>
-
       <nav class="nav-links" id="navLinks" aria-label="Ana menü">
-        <a href="#urun">Ürün</a>
+        <a href="#asamalar">Aşamalar</a>
+        <a href="#senaryolar">Senaryolar</a>
         <a href="#ozellikler">Özellikler</a>
         <a href="#indir">İndir</a>
         <a href="#sss">SSS</a>
       </nav>
-
       <div class="nav-actions">
         <a href="#" class="btn btn-ghost">Giriş</a>
-        <a href="#indir" class="btn btn-primary">IDE'yi İndir</a>
-        <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+        <a href="#indir" class="btn btn-mint">İndir <span class="arrow">↗</span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="urun">
-      <div class="hero-glow hero-glow-a"></div>
-      <div class="hero-glow hero-glow-b"></div>
+  <main id="top">
 
-      <div class="container hero-content">
-        <span class="hero-badge">Yapay Zekâ Destekli Kod Editörü</span>
-        <h1 class="hero-title">
-          Fikirler<br /><span class="grad-text">Gerçeğe Dönüşür</span>
-        </h1>
-        <p class="hero-sub">
-          Uygulamanı planlaman, tasarlaman, geliştirmen ve yayınlaman için
-          hepsi bir arada ürün stüdyon.
-        </p>
-        <div class="hero-cta">
-          <a href="#indir" class="btn btn-primary btn-lg">AnkaSofia IDE'yi Edinin</a>
-          <a href="#ozellikler" class="btn btn-outline btn-lg">Özellikleri Keşfet</a>
+    <!-- ===================== HERO (siyah) ===================== -->
+    <section class="hero">
+      <div class="hero-words" aria-hidden="true">
+        <span>Tasarım</span><span>Figma</span><span>Bulut</span><span>Ajan</span>
+        <span>CLI</span><span>Dağıtım</span><span>PRD</span><span>Önizleme</span>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            <em class="serif">Kurduğun Yerde</em><br />
+            <strong>Kodla.</strong>
+          </h1>
+          <p class="hero-sub">
+            AnkaSofia; planlamadan dağıtıma uzanan uçtan uca, yapay zekâ destekli
+            full-stack geliştirme ekosistemi. Eklentiler, IDE ve CLI tek çatı altında.
+          </p>
+          <div class="hero-cta">
+            <a href="#indir" class="btn btn-mint btn-lg">AnkaSofia'yı Edin <span class="arrow">↗</span></a>
+            <a href="#asamalar" class="btn btn-line btn-lg">Nasıl Çalışır?</a>
+          </div>
+        </div>
+
+        <!-- Maskot: özgün SVG robot -->
+        <div class="robot-wrap" aria-hidden="true">
+          <div class="robot-float">
+            <svg class="robot" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3ea"/>
+                </linearGradient>
+                <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#161b26"/><stop offset="1" stop-color="#05070c"/>
+                </linearGradient>
+              </defs>
+              <!-- anten -->
+              <line class="antenna" x1="150" y1="46" x2="150" y2="18" stroke="#c9cfd9" stroke-width="6" stroke-linecap="round"/>
+              <circle class="antenna-tip" cx="150" cy="14" r="8" fill="#00dc82"/>
+              <!-- kulaklar -->
+              <rect x="36" y="96" width="26" height="58" rx="13" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
+              <rect x="238" y="96" width="26" height="58" rx="13" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
+              <!-- kafa -->
+              <rect x="56" y="46" width="188" height="140" rx="60" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
+              <!-- vizör -->
+              <rect x="76" y="70" width="148" height="92" rx="42" fill="url(#visor)"/>
+              <!-- gözler -->
+              <g class="eyes" fill="#00dc82">
+                <path class="eye" d="M104 96 l16 20 -16 20 10 0 16 -20 -16 -20 z"/>
+                <path class="eye" d="M186 96 l-16 20 16 20 -10 0 -16 -20 16 -20 z"/>
+              </g>
+              <!-- gövde -->
+              <rect x="92" y="196" width="116" height="86" rx="36" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
+              <rect x="118" y="216" width="64" height="14" rx="7" fill="#0a0c10"/>
+              <rect class="chest-led" x="126" y="219" width="48" height="8" rx="4" fill="#00dc82"/>
+              <!-- kollar -->
+              <g class="arm arm-l"><rect x="48" y="206" width="34" height="64" rx="17" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/></g>
+              <g class="arm arm-r"><rect x="218" y="206" width="34" height="64" rx="17" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/></g>
+              <!-- bacaklar -->
+              <rect x="104" y="286" width="34" height="40" rx="15" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
+              <rect x="162" y="286" width="34" height="40" rx="15" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
+            </svg>
+            <!-- yazan kod baloncukları -->
+            <div class="code-bubbles">
+              <span style="--d:0s">git push</span>
+              <span style="--d:1.6s">deploy ✓</span>
+              <span style="--d:3.2s">build ✓</span>
+            </div>
+          </div>
+          <div class="robot-shadow"></div>
         </div>
       </div>
 
-      <!-- IDE mockup (tamamen CSS ile) -->
-      <div class="container">
-        <div class="ide-window" aria-hidden="true">
-          <div class="ide-titlebar">
-            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-            <span class="ide-filename">proje — AnkaSofia IDE</span>
-          </div>
-          <div class="ide-body">
-            <aside class="ide-sidebar">
-              <div class="ide-tree-title">PROJE</div>
-              <div class="ide-tree-item active">src/App.tsx</div>
-              <div class="ide-tree-item">src/api.ts</div>
-              <div class="ide-tree-item">src/styles.css</div>
-              <div class="ide-tree-item">package.json</div>
-              <div class="ide-tree-item">README.md</div>
-            </aside>
-            <div class="ide-editor">
-              <pre class="code"><span class="c-k">import</span> { createApp } <span class="c-k">from</span> <span class="c-s">'ankasofia'</span>;
+      <!-- IDE maketi -->
+      <div class="ide-window reveal" aria-hidden="true">
+        <div class="ide-titlebar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="ide-filename">proje — AnkaSofia IDE</span>
+        </div>
+        <div class="ide-body">
+          <aside class="ide-sidebar">
+            <div class="ide-tree-title">PROJE</div>
+            <div class="ide-tree-item active">src/App.tsx</div>
+            <div class="ide-tree-item">src/api.ts</div>
+            <div class="ide-tree-item">src/styles.css</div>
+            <div class="ide-tree-item">package.json</div>
+          </aside>
+          <div class="ide-editor">
+            <pre class="code"><span class="c-k">import</span> { createApp } <span class="c-k">from</span> <span class="c-s">'ankasofia'</span>;
 
 <span class="c-c">// AnkaSofia AI: e-ticaret ana sayfası oluştur</span>
 <span class="c-k">const</span> app = <span class="c-f">createApp</span>({
@@ -88,205 +135,198 @@
   ai: { agent: <span class="c-s">'sofia'</span>, autoDeploy: <span class="c-n">true</span> }
 });
 
-app.<span class="c-f">build</span>()
-  .<span class="c-f">then</span>(deploy =&gt; console.<span class="c-f">log</span>(<span class="c-s">'Yayında ✓'</span>));</pre>
-            </div>
-            <aside class="ide-chat">
-              <div class="ide-chat-title">ANKASOFIA AI</div>
-              <div class="chat-msg user">Bana bir e-ticaret sitesi kurar mısın?</div>
-              <div class="chat-msg ai">PRD hazır, tasarım üretildi, kod yazılıyor… <span class="pulse"></span></div>
-            </aside>
+app.<span class="c-f">build</span>().<span class="c-f">then</span>(deploy =&gt; console.<span class="c-f">log</span>(<span class="c-s">'Yayında ✓'</span>));</pre>
           </div>
+          <aside class="ide-chat">
+            <div class="ide-chat-title">ANKASOFIA AI</div>
+            <div class="chat-msg user">Bana bir e-ticaret sitesi kurar mısın?</div>
+            <div class="chat-msg ai">PRD hazır, tasarım üretildi, kod yazılıyor… <span class="pulse"></span></div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ===================== INTRO ===================== -->
-    <section class="intro">
-      <div class="container narrow center">
-        <h2 class="section-title">Ürün, Tasarım ve Geliştirmeyi Birleştiren<br /><span class="grad-text">Yapay Zekâ Destekli Geliştirme Ortamı</span></h2>
-        <p class="section-sub">
-          AnkaSofia, yapay zekâyı iş akışının merkezine yerleştirir: gereksinim
-          planlamadan ürün tasarımına, kod geliştirmeden dağıtıma kadar tüm
-          süreç tek ortamda ilerler.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===================== FEATURES ===================== -->
-    <section class="features" id="ozellikler">
+    <!-- ===================== AŞAMALAR (beyaz levha) ===================== -->
+    <section class="sheet sheet-white" id="asamalar">
       <div class="container">
-        <h2 class="section-title center">Size daha fazla <span class="grad-text">olasılık</span> sunar.</h2>
-        <p class="section-sub center">Geliştirme deneyiminizi dönüştüren güçlü özellikleri keşfedin.</p>
+        <h2 class="mega-title reveal"><em class="serif">Üç aşama,</em> <strong>tek akış.</strong></h2>
+        <p class="section-sub reveal">Fikirden canlı ürüne — her aşamada yapay zekâ yanında.</p>
 
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon">💬</div>
-            <h3>Doğal Dille Uçtan Uca Geliştirme</h3>
-            <p>
-              "Bana bir e-ticaret sitesi kur" demeniz yeterli. AnkaSofia; PRD
-              dokümanını, tasarım prototipini, ön yüz ve arka uç kodunu üretir,
-              dağıtımı tamamlar. Fikirden yayına tam otomasyon.
-            </p>
+        <div class="stage-grid">
+          <article class="stage-card reveal" style="--i:0">
+            <span class="stage-no">01</span>
+            <h3>Ürün Tasarım Aşaması</h3>
+            <div class="stage-visual"><div class="mini-window"><i></i><i></i><i></i><b>PRD.md</b><p class="mini-line w80"></p><p class="mini-line w60"></p><p class="mini-line w70"></p></div></div>
+            <p>Yapay zekâ, belirsiz fikirleri net ve standart gereksinim dokümanlarına dönüştürür; etkileşimli prototipler anında üretilir.</p>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-icon">🚀</div>
-            <h3>Entegre Arka Uç ve Tek Tıkla Dağıtım</h3>
-            <p>
-              Veritabanı, kimlik doğrulama ve API servisleri yerleşik olarak
-              gelir. Uygulamanız birkaç adımda canlıya alınır; geliştirmeden
-              dağıtıma kesintisiz akış sağlanır.
-            </p>
+          <article class="stage-card reveal" style="--i:1">
+            <span class="stage-no">02</span>
+            <h3>Geliştirme ve Kodlama</h3>
+            <div class="stage-visual"><div class="mini-window"><i></i><i></i><i></i><b>App.tsx</b><p class="mini-line code w70"></p><p class="mini-line code w90"></p><p class="mini-line code w50"></p></div></div>
+            <p>Tasarımdan koda dönüşüm, hassas DOM hata ayıklama ve gerçek zamanlı eşitleme ile bakımı kolay kod üretilir.</p>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-icon">🎨</div>
-            <h3>Tek Tıkla Figma'dan Koda</h3>
-            <p>
-              Figma tasarımlarınızı içe aktarın; karşılık gelen sayfa kodu
-              otomatik üretilsin. Tasarım ile geliştirme arasındaki uyum her
-              zaman korunur.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">🧩</div>
-            <h3>Bileşen Kütüphanesi ve Doğal Dille Düzenleme</h3>
-            <p>
-              Yerleşik bileşen kütüphanesi ve canlı önizleme ile sayfa
-              öğelerini doğal dille değiştirin: stil ve yerleşim ayarları
-              saniyeler içinde uygulanır.
-            </p>
+          <article class="stage-card reveal" style="--i:2">
+            <span class="stage-no">03</span>
+            <h3>Dağıtım ve Doğrulama</h3>
+            <div class="stage-visual"><div class="mini-window"><i></i><i></i><i></i><b>Yayın</b><p class="mini-line ok w60"></p><p class="mini-line ok w80"></p><p class="mini-line ok w40"></p></div></div>
+            <p>Tek tıkla sandbox ortamına dağıtın, paylaşılabilir bağlantılar üretin, ekibinizle MVP'yi hızla doğrulayın.</p>
           </article>
         </div>
-
-        <p class="more-coming">Ve daha fazlası yolda…</p>
       </div>
     </section>
 
-    <!-- ===================== DOWNLOAD ===================== -->
-    <section class="download" id="indir">
+    <!-- ===================== SENARYOLAR (lavanta levha) ===================== -->
+    <section class="sheet sheet-lavender" id="senaryolar">
       <div class="container">
-        <h2 class="section-title center">AnkaSofia IDE'yi <span class="grad-text">İndirin</span></h2>
+        <h2 class="mega-title reveal"><em class="serif">Senaryonu</em> <strong>seç.</strong></h2>
+        <p class="section-sub reveal">Rolüne ve çalışma biçimine göre en iyi giriş noktasını belirle.</p>
+
+        <div class="scenario-grid">
+          <article class="scenario-card reveal" style="--i:0">
+            <span class="chip">Senaryo Bir</span>
+            <h3>Mevcut IDE'nde turbo verim</h3>
+            <p class="ideal">Ürün yöneticileri, tasarımcılar, full-stack geliştiriciler ve koda yeni başlayanlar için.</p>
+            <ul>
+              <li>Akıllı tamamlama ve ajan sekmesi</li>
+              <li>Sohbet ile bağlamsal kod önerileri</li>
+              <li>Kurumsal bilgi paneli</li>
+              <li>Eklenti ve komut ekosistemi</li>
+            </ul>
+            <a href="#indir" class="arrow-link">Keşfet <span>↗</span></a>
+          </article>
+
+          <article class="scenario-card reveal" style="--i:1">
+            <span class="chip">Senaryo İki</span>
+            <h3>Sıfırdan ürün stüdyosu</h3>
+            <p class="ideal">Fikrini hızla canlı ürüne çevirmek isteyen ekipler ve girişimler için.</p>
+            <ul>
+              <li>Doğal dilden PRD ve prototip</li>
+              <li>Figma'dan tek tıkla kod</li>
+              <li>Yerleşik arka uç servisleri</li>
+              <li>Tek tıkla dağıtım ve paylaşım</li>
+            </ul>
+            <a href="#indir" class="arrow-link">Keşfet <span>↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ÖZELLİKLER (siyah, dev başlık) ===================== -->
+    <section class="sheet sheet-black" id="ozellikler">
+      <div class="container">
+        <h2 class="mega-title light reveal"><em class="serif">Daha akıllı,</em><br /><strong>daha hızlı, daha iyi.</strong></h2>
+
+        <div class="feature-list">
+          <article class="feature-row reveal">
+            <span class="feature-no">01</span>
+            <div>
+              <h3>Doğal dille uçtan uca geliştirme</h3>
+              <p>"Bana bir e-ticaret sitesi kur" de; PRD, prototip, ön yüz, arka uç ve dağıtım tek akışta tamamlanır.</p>
+            </div>
+          </article>
+          <article class="feature-row reveal">
+            <span class="feature-no">02</span>
+            <div>
+              <h3>Entegre arka uç, tek tıkla dağıtım</h3>
+              <p>Veritabanı, kimlik doğrulama ve API'ler yerleşik. Uygulaman birkaç adımda canlıda.</p>
+            </div>
+          </article>
+          <article class="feature-row reveal">
+            <span class="feature-no">03</span>
+            <div>
+              <h3>Figma'dan tek tıkla koda</h3>
+              <p>Tasarımı içe aktar; pikseli pikseline, bakımı kolay bileşen kodu üretilsin.</p>
+            </div>
+          </article>
+          <article class="feature-row reveal">
+            <span class="feature-no">04</span>
+            <div>
+              <h3>Bileşen kütüphanesi ve canlı düzenleme</h3>
+              <p>Önizlemede doğal dille stil ve yerleşim değiştir; sonucu anında gör.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== İNDİR (lavanta levha) ===================== -->
+    <section class="sheet sheet-lavender" id="indir">
+      <div class="container">
+        <h2 class="mega-title reveal"><em class="serif">AnkaSofia'yı</em> <strong>indir.</strong></h2>
 
         <div class="dl-grid">
-          <div class="dl-card">
-            <h3 class="dl-os">macOS 11.0+</h3>
-            <div class="dl-row">
-              <div class="dl-info">
-                <span class="dl-platform">MAC</span>
-                <span class="dl-file">.dmg (Apple Silicon)</span>
-              </div>
-              <a href="#" class="btn btn-outline">İndir</a>
-            </div>
-            <div class="dl-row">
-              <div class="dl-info">
-                <span class="dl-platform">MAC</span>
-                <span class="dl-file">.dmg (Intel)</span>
-              </div>
-              <a href="#" class="btn btn-outline">İndir</a>
-            </div>
+          <div class="dl-card reveal" style="--i:0">
+            <h3>macOS 11.0+</h3>
+            <div class="dl-row"><div><b>MAC</b><span>.dmg (Apple Silicon)</span></div><a href="#" class="btn btn-dark">İndir</a></div>
+            <div class="dl-row"><div><b>MAC</b><span>.dmg (Intel)</span></div><a href="#" class="btn btn-dark">İndir</a></div>
           </div>
-
-          <div class="dl-card">
-            <h3 class="dl-os">Windows 10, 11</h3>
-            <div class="dl-row">
-              <div class="dl-info">
-                <span class="dl-platform">Windows</span>
-                <span class="dl-file">Windows (x64)</span>
-              </div>
-              <a href="#" class="btn btn-outline">İndir</a>
-            </div>
+          <div class="dl-card reveal" style="--i:1">
+            <h3>Windows 10, 11</h3>
+            <div class="dl-row"><div><b>Windows</b><span>Windows (x64)</span></div><a href="#" class="btn btn-dark">İndir</a></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== FAQ ===================== -->
-    <section class="faq" id="sss">
+    <!-- ===================== SSS (beyaz levha) ===================== -->
+    <section class="sheet sheet-white" id="sss">
       <div class="container narrow">
-        <h2 class="section-title center">Sık Sorulan <span class="grad-text">Sorular</span></h2>
+        <h2 class="mega-title reveal"><em class="serif">Merak</em> <strong>edilenler.</strong></h2>
 
         <div class="faq-list">
-          <details class="faq-item">
-            <summary><span class="faq-no">01</span> AnkaSofia IDE hangi platformlarda çalışır?<span class="faq-chev">+</span></summary>
-            <p>AnkaSofia IDE; macOS 11.0 ve üzeri (Apple Silicon ve Intel) ile Windows 10/11 (x64) platformlarında çalışır. Linux desteği yol haritamızdadır.</p>
+          <details class="faq-item reveal">
+            <summary><span class="faq-no">01</span> AnkaSofia hangi platformlarda çalışır?<span class="faq-chev">+</span></summary>
+            <p>macOS 11.0 ve üzeri (Apple Silicon ve Intel) ile Windows 10/11 (x64) desteklenir. Linux yol haritasındadır.</p>
           </details>
-
-          <details class="faq-item">
-            <summary><span class="faq-no">02</span> Yapay zekâ özelliklerini kullanmak için ek kurulum gerekir mi?<span class="faq-chev">+</span></summary>
-            <p>Hayır. IDE'yi kurup AnkaSofia hesabınızla giriş yaptığınızda yapay zekâ ajanı otomatik olarak etkinleşir; ek eklenti kurmanıza gerek yoktur.</p>
+          <details class="faq-item reveal">
+            <summary><span class="faq-no">02</span> Yapay zekâ için ek kurulum gerekir mi?<span class="faq-chev">+</span></summary>
+            <p>Hayır. IDE'yi kurup hesabınla giriş yaptığında ajan otomatik etkinleşir.</p>
           </details>
-
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary><span class="faq-no">03</span> Figma tasarımlarımı nasıl içe aktarırım?<span class="faq-chev">+</span></summary>
-            <p>Tasarım panelinden "Figma'dan İçe Aktar" seçeneğini açın, dosya bağlantısını yapıştırın ve çerçeveyi seçin. AnkaSofia seçili tasarımı bileşen koduna dönüştürür.</p>
+            <p>Tasarım panelinden "Figma'dan İçe Aktar"ı aç, bağlantıyı yapıştır, çerçeveyi seç. Kod üretimi otomatiktir.</p>
           </details>
-
-          <details class="faq-item">
-            <summary><span class="faq-no">04</span> Mevcut VS Code eklentilerimi kullanabilir miyim?<span class="faq-chev">+</span></summary>
-            <p>Evet. AnkaSofia IDE, VS Code uyumlu eklenti mimarisi üzerine kuruludur; mevcut ayar ve eklentilerinizi ilk açılışta içe aktarabilirsiniz.</p>
+          <details class="faq-item reveal">
+            <summary><span class="faq-no">04</span> Mevcut VS Code eklentilerim çalışır mı?<span class="faq-chev">+</span></summary>
+            <p>Evet. VS Code uyumlu eklenti mimarisi sayesinde ayar ve eklentilerini ilk açılışta içe aktarabilirsin.</p>
           </details>
-
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary><span class="faq-no">05</span> Tek tıkla dağıtım hangi servisleri destekler?<span class="faq-chev">+</span></summary>
-            <p>Yerleşik arka uç servislerinin yanı sıra popüler bulut ve statik barındırma sağlayıcılarına bağlanabilirsiniz. Dağıtım hedefini proje ayarlarından seçmeniz yeterlidir.</p>
+            <p>Yerleşik arka uç servislerinin yanı sıra popüler bulut ve statik barındırma sağlayıcılarına bağlanabilirsin.</p>
           </details>
-
-          <details class="faq-item">
-            <summary><span class="faq-no">06</span> Yerel günlüklere (log) nasıl ulaşırım?<span class="faq-chev">+</span></summary>
-            <p>Yardım menüsünden "Günlük Klasörünü Aç" seçeneğine tıklayın. Destek talebi oluştururken güncel günlük dosyasını eklemeniz yeterlidir.</p>
+          <details class="faq-item reveal">
+            <summary><span class="faq-no">06</span> Yerel günlüklere nasıl ulaşırım?<span class="faq-chev">+</span></summary>
+            <p>Yardım menüsünden "Günlük Klasörünü Aç"ı seç; destek talebine güncel günlüğü eklemen yeterli.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================== SON ÇAĞRI (lavanta) ===================== -->
+    <section class="sheet sheet-lavender cta-final">
+      <div class="container center">
+        <h2 class="mega-title reveal"><em class="serif">Geliştirme sürecini</em><br /><strong>dönüştürmeye hazır mısın?</strong></h2>
+        <p class="section-sub reveal">Binlerce geliştirici kodlama deneyimini şimdiden yeniledi.</p>
+        <a href="#indir" class="btn btn-mint btn-lg reveal">AnkaSofia'yı Edin <span class="arrow">↗</span></a>
       </div>
     </section>
   </main>
 
-  <!-- ===================== FOOTER ===================== -->
+  <!-- ===================== FOOTER (siyah + dev yazı) ===================== -->
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-col footer-brand">
-        <a href="#" class="brand">
-          <img src="assets/img/logo.svg" alt="AnkaSofia logo" class="brand-logo" />
-          <span class="brand-name">AnkaSofia</span>
-        </a>
+        <a href="#top" class="brand"><img src="assets/img/logo.svg" alt="AnkaSofia" class="brand-logo" /><span class="brand-name">AnkaSofia</span></a>
         <p class="footer-tag">Fikirden yayına, tek ortamda.</p>
       </div>
-
-      <div class="footer-col">
-        <h4>Yasal</h4>
-        <ul>
-          <li><a href="#">Gizlilik Politikası</a></li>
-          <li><a href="#">Hizmet Şartları</a></li>
-          <li><a href="#">Kurumsal Gizlilik</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Dokümanlar</h4>
-        <ul>
-          <li><a href="#">IDE Dokümanları</a></li>
-          <li><a href="#">CLI Dokümanları</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>İndir</h4>
-        <ul>
-          <li><a href="#indir">IDE'yi İndir</a></li>
-          <li><a href="#">CLI'yi İndir</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>İletişim</h4>
-        <ul>
-          <li><a href="#">Öneri ve Geri Bildirim</a></li>
-          <li><a href="#">İş Ortaklığı</a></li>
-        </ul>
-      </div>
+      <div class="footer-col"><h4>Yasal</h4><ul><li><a href="#">Gizlilik Politikası</a></li><li><a href="#">Hizmet Şartları</a></li><li><a href="#">Kurumsal Gizlilik</a></li></ul></div>
+      <div class="footer-col"><h4>Dokümanlar</h4><ul><li><a href="#">IDE Dokümanları</a></li><li><a href="#">CLI Dokümanları</a></li></ul></div>
+      <div class="footer-col"><h4>İndir</h4><ul><li><a href="#indir">IDE'yi İndir</a></li><li><a href="#">CLI'yi İndir</a></li></ul></div>
+      <div class="footer-col"><h4>İletişim</h4><ul><li><a href="#">Öneri ve Geri Bildirim</a></li><li><a href="#">İş Ortaklığı</a></li></ul></div>
     </div>
+    <div class="wordmark" aria-hidden="true">ANKASOFIA</div>
     <div class="container footer-bottom">
       <p>Copyright © 2026 AnkaSofia. Tüm hakları saklıdır.</p>
     </div>
