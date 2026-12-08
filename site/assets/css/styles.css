@@ -262,7 +262,7 @@ em, .sw-em {
 .word-cloud span:hover { color: var(--brand); }
 @keyframes cloudFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 
-/* Işık Anka sahnesi */
+/* Sofia karakter sahnesi */
 .hero-stage { position: absolute; left: -34px; bottom: -104px; width: 432px; height: 446px; pointer-events: none; }
 .stage-glow {
   position: absolute; left: 50%; bottom: 26px; width: 300px; height: 76px; transform: translateX(-50%);
@@ -271,30 +271,26 @@ em, .sw-em {
 }
 @keyframes glowPulse { 0%, 100% { opacity: 0.7; transform: translateX(-50%) scaleX(1); } 50% { opacity: 1; transform: translateX(-50%) scaleX(0.86); } }
 
-.anka-art {
+.sofia-scene {
   position: relative; width: 100%; height: 100%; overflow: visible;
-  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.55));
   transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 11px));
 }
-.ak-bird { animation: ankaFloat 6.8s ease-in-out infinite; transform-origin: 268px 260px; }
-@keyframes ankaFloat { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-13px) rotate(1.2deg); } }
-.ak-ring-outer { transform-origin: 268px 260px; animation: orbitSpin 56s linear infinite; }
+.sofia-orbits, .sofia-sparks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sofia-float { position: absolute; inset: 0; animation: sofiaFloat 6.8s ease-in-out infinite; transform-origin: 50% 88%; }
+.sofia-character {
+  position: absolute; left: 50%; bottom: -4px; width: auto; height: 510px; max-width: none;
+  transform: translateX(-50%); filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.48));
+}
+@keyframes sofiaFloat { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(-11px) rotate(0.6deg); } }
+.sofia-ring-outer { transform-origin: 216px 232px; animation: orbitSpin 56s linear infinite; }
 @keyframes orbitSpin { to { transform: rotate(360deg); } }
-.ak-wing { transform-origin: 312px 232px; animation: wingBreath 5.2s ease-in-out infinite; }
-@keyframes wingBreath { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.6deg); } }
-.ak-wing-far { transform-origin: 300px 228px; animation: wingBreathFar 5.2s ease-in-out infinite; }
-@keyframes wingBreathFar { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.2deg); } }
-.ak-tail { transform-origin: 244px 324px; animation: tailFlow 6s ease-in-out infinite; }
-@keyframes tailFlow { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.5deg); } }
-.ak-crest { transform-origin: 374px 168px; animation: crestLift 4.8s ease-in-out infinite; }
-@keyframes crestLift { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } }
-.ak-sparks .sp { transform-box: fill-box; transform-origin: center; animation: starPulse 3s ease-in-out infinite; }
-.ak-sparks .s2 { animation-delay: -0.9s; }
-.ak-sparks .s3 { animation-delay: -1.7s; }
-.ak-sparks .s4 { animation-delay: -2.4s; }
+.sofia-sparks .sp { transform-box: fill-box; transform-origin: center; animation: starPulse 3s ease-in-out infinite; }
+.sofia-sparks .s2 { animation-delay: -0.9s; }
+.sofia-sparks .s3 { animation-delay: -1.7s; }
+.sofia-sparks .s4 { animation-delay: -2.4s; }
 @keyframes starPulse { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; } 50% { transform: scale(0.62) rotate(45deg); opacity: 0.4; } }
-.ak-node { animation: nodeGlow 3.6s ease-in-out infinite; }
-.ak-node.n2 { animation-delay: -1.8s; }
+.sofia-node { animation: nodeGlow 3.6s ease-in-out infinite; }
+.sofia-node.n2 { animation-delay: -1.8s; }
 @keyframes nodeGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 /* sağ blok */
@@ -762,8 +758,9 @@ html:not(.js) .feat-pane { display: block; }
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, var(--band) 0%, transparent 26%, transparent 100%);
 }
-.cta-float { animation: ctaFloat 6.5s ease-in-out infinite; }
-@keyframes ctaFloat { 0%, 100% { transform: translate(244px, -2px) scale(0.72); } 50% { transform: translate(244px, -12px) scale(0.72); } }
+.cta-sofia { position: absolute; right: 15%; bottom: -12px; height: 410px; animation: ctaSofiaFloat 6.5s ease-in-out infinite; }
+.cta-sofia img { display: block; width: auto; height: 100%; filter: drop-shadow(0 20px 24px rgba(25, 26, 35, 0.2)); }
+@keyframes ctaSofiaFloat { 0%, 100% { transform: translateY(0) rotate(0.4deg); } 50% { transform: translateY(-10px) rotate(-0.4deg); } }
 .cta-star { animation: starPulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .cta-star.s2 { animation-delay: -1.5s; }
 
@@ -911,6 +908,27 @@ html:not(.js) .feat-pane { display: block; }
   .wordmark { -webkit-text-stroke-width: 1.5px; }
   .dl-row { flex-wrap: wrap; }
   .cta-art { min-height: 220px; }
+}
+
+/* Henüz yayınlanmayan bağlantılar için durum bildirimi */
+.site-notice {
+  position: fixed; left: 50%; bottom: 24px; z-index: 120;
+  width: max-content; max-width: calc(100% - 32px); padding: 12px 18px;
+  border: 1px solid rgba(0, 220, 130, 0.38); border-radius: 12px;
+  background: #191a23; color: #f4f6f8; font-size: 14px; line-height: 1.5;
+  opacity: 0; transform: translate(-50%, 16px); pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.site-notice.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Sofia sahnesinin duyarlı ölçüleri */
+@media (max-width: 1200px) {
+  .sofia-character { height: 340px; }
+  .cta-sofia { right: 18%; height: 330px; }
+}
+@media (max-width: 560px) {
+  .sofia-character { height: 285px; }
+  .cta-sofia { right: 10%; bottom: -8px; height: 250px; }
 }
 
 /* ---------- Hareketi azalt ---------- */

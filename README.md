@@ -14,6 +14,7 @@ assets/
   css/styles.css
   js/main.js
   img/logo.svg
+  img/sofia.webp
 ```
 
 ## Yerelde Çalıştırma

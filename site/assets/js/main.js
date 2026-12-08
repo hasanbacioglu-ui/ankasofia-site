@@ -337,9 +337,9 @@
     }
   }
 
-  // ---------- Hero: Işık Anka fareyi hafifçe izler ----------
-  var anka = $('.hero-stage .anka-art');
-  if (anka && window.matchMedia('(pointer: fine)').matches && !still()) {
+  // ---------- Hero: Sofia fareyi hafifçe izler ----------
+  var sofia = $('.hero-stage .sofia-scene');
+  if (sofia && window.matchMedia('(pointer: fine)').matches && !still()) {
     var tx = 0;
     var ty = 0;
     var cx = 0;
@@ -348,12 +348,12 @@
     var pframe = function () {
       cx += (tx - cx) * 0.08;
       cy += (ty - cy) * 0.08;
-      anka.style.setProperty('--mx', cx.toFixed(3));
-      anka.style.setProperty('--my', cy.toFixed(3));
+      sofia.style.setProperty('--mx', cx.toFixed(3));
+      sofia.style.setProperty('--my', cy.toFixed(3));
       praf = Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(pframe) : 0;
     };
     window.addEventListener('mousemove', function (e) {
-      var r = anka.getBoundingClientRect();
+      var r = sofia.getBoundingClientRect();
       tx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
       ty = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
       if (!praf) praf = requestAnimationFrame(pframe);
@@ -544,4 +544,16 @@
       c.classList.toggle('is-os', c.getAttribute('data-os') === os);
     });
   }
+  // ---------- Henüz yayınlanmayan bağlantılar ----------
+  var notice = $('#durum');
+  var noticeTimer = 0;
+  $$('[data-notice]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      notice.textContent = link.getAttribute('data-notice');
+      notice.classList.add('show');
+      window.clearTimeout(noticeTimer);
+      noticeTimer = window.setTimeout(function () { notice.classList.remove('show'); }, 3200);
+    });
+  });
 })();

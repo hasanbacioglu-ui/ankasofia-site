@@ -1,0 +1,14 @@
+{
+  "name": "ankasofia-site",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite site --host 0.0.0.0",
+    "build": "vite build site --outDir ../dist --emptyOutDir",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}

@@ -9,78 +9,17 @@
   <meta property="og:description" content="IDE Stüdyosu, Editör Eklentisi ve Terminal CLI ile fikirden yayına tek akışta." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#000000" />
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=4" />
 </head>
 <body>
 
   <!-- ===================== SVG SPRITE (ikonlar + gradyanlar) ===================== -->
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
-      <!-- Hero Işık Anka gradyanları -->
-      <radialGradient id="ak-aura" cx=".54" cy=".47" r=".48">
-        <stop offset="0" stop-color="#00dc82" stop-opacity=".28"/>
-        <stop offset=".55" stop-color="#00b368" stop-opacity=".08"/>
-        <stop offset="1" stop-color="#00dc82" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="ak-body" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#008a54"/>
-        <stop offset=".42" stop-color="#1be896"/>
-        <stop offset=".82" stop-color="#d8fff0"/>
-        <stop offset="1" stop-color="#ffffff"/>
-      </linearGradient>
-      <linearGradient id="ak-blade-1" x1="1" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#009c5e" stop-opacity=".95"/>
-        <stop offset=".5" stop-color="#00e88d"/>
-        <stop offset="1" stop-color="#eafff6"/>
-      </linearGradient>
-      <linearGradient id="ak-blade-2" x1="1" y1=".9" x2="0" y2=".1">
-        <stop offset="0" stop-color="#007d4b" stop-opacity=".92"/>
-        <stop offset=".55" stop-color="#00dc82" stop-opacity=".95"/>
-        <stop offset="1" stop-color="#b8ffe2"/>
-      </linearGradient>
-      <linearGradient id="ak-blade-3" x1="1" y1=".5" x2="0" y2=".5">
-        <stop offset="0" stop-color="#005e38" stop-opacity=".88"/>
-        <stop offset=".6" stop-color="#00b870" stop-opacity=".85"/>
-        <stop offset="1" stop-color="#7bffc8"/>
-      </linearGradient>
-      <linearGradient id="ak-far" x1="1" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#04291b" stop-opacity=".9"/>
-        <stop offset=".6" stop-color="#006d44" stop-opacity=".72"/>
-        <stop offset="1" stop-color="#00c476" stop-opacity=".55"/>
-      </linearGradient>
-      <linearGradient id="ak-tail" x1="1" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#5cffbe"/>
-        <stop offset=".5" stop-color="#00dc82" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#00dc82" stop-opacity=".06"/>
-      </linearGradient>
-      <linearGradient id="ak-ring" x1="0" y1=".5" x2="1" y2=".5">
-        <stop offset="0" stop-color="#00dc82" stop-opacity="0"/>
-        <stop offset=".3" stop-color="#00dc82" stop-opacity=".55"/>
-        <stop offset=".7" stop-color="#ffffff" stop-opacity=".35"/>
-        <stop offset="1" stop-color="#00dc82" stop-opacity="0"/>
-      </linearGradient>
-
-      <!-- CTA (açık nane bandı) Anka gradyanları -->
-      <linearGradient id="cta-body" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#191a23"/>
-        <stop offset=".65" stop-color="#103828"/>
-        <stop offset="1" stop-color="#007a4c"/>
-      </linearGradient>
-      <linearGradient id="cta-blade" x1="1" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#191a23"/>
-        <stop offset=".55" stop-color="#0e4a33"/>
-        <stop offset="1" stop-color="#00a868"/>
-      </linearGradient>
-      <linearGradient id="cta-blade-light" x1="1" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#007a4c" stop-opacity=".85"/>
-        <stop offset=".6" stop-color="#00dc82" stop-opacity=".9"/>
-        <stop offset="1" stop-color="#ffffff"/>
-      </linearGradient>
-
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -102,7 +41,7 @@
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a href="#top" class="brand" aria-label="AnkaSofia ana sayfa">
-        <img src="assets/img/logo.svg" alt="" width="34" height="34" class="brand-mark" />
+        <img src="assets/img/logo.svg?v=4" alt="" width="34" height="34" class="brand-mark" />
         <span class="brand-text">AnkaSofia</span>
       </a>
       <nav class="nav-menu" id="navMenu" aria-label="Ana menü">
@@ -113,7 +52,7 @@
         <a class="nav-link" href="#sss" data-roll>SSS</a>
       </nav>
       <div class="nav-actions">
-        <a href="#" class="pill pill-dark" data-roll>Giriş</a>
+        <a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı." class="pill pill-dark" data-roll>Giriş</a>
         <a href="#indir" class="pill pill-light" data-roll>İndir</a>
         <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
       </div>
@@ -139,89 +78,35 @@
             <span style="--x:78%;--y:92%;--r:0deg">Sandbox</span>
           </div>
 
-          <!-- Özgün görsel: Işık Anka & Sofia usturlap halkaları -->
+          <!-- Sofia: seçilen özgün karakter ve usturlap halkaları -->
           <div class="hero-stage">
             <div class="stage-glow"></div>
-            <svg class="anka-art" viewBox="0 0 520 540" focusable="false">
-              <!-- Arka plan aura -->
-              <circle cx="275" cy="255" r="220" fill="url(#ak-aura)"/>
-
-              <!-- Usturlap yörünge halkaları (Sofia: düzen ve mimari) -->
-              <g class="ak-orbits">
-                <circle class="ak-ring-outer" cx="268" cy="260" r="204" fill="none" stroke="rgba(0,220,130,0.22)" stroke-width="1" stroke-dasharray="3 10"/>
-                <circle cx="268" cy="260" r="154" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
-                <!-- Derece çentikleri -->
-                <g stroke="rgba(0,220,130,0.45)" stroke-width="1.2" stroke-linecap="round">
-                  <line x1="268" y1="98" x2="268" y2="112"/>
-                  <line x1="268" y1="408" x2="268" y2="422"/>
-                  <line x1="106" y1="260" x2="120" y2="260"/>
-                  <line x1="416" y1="260" x2="430" y2="260"/>
+            <div class="sofia-scene">
+              <svg class="sofia-orbits" viewBox="0 0 432 446" focusable="false">
+                <circle class="sofia-ring-outer" cx="216" cy="232" r="182" fill="none" stroke="rgba(0,220,130,0.26)" stroke-width="1" stroke-dasharray="3 10"/>
+                <circle cx="216" cy="232" r="142" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                <g stroke="rgba(0,220,130,0.48)" stroke-width="1.2" stroke-linecap="round">
+                  <line x1="216" y1="82" x2="216" y2="96"/>
+                  <line x1="216" y1="368" x2="216" y2="382"/>
+                  <line x1="66" y1="232" x2="80" y2="232"/>
+                  <line x1="352" y1="232" x2="366" y2="232"/>
                 </g>
-                <ellipse cx="268" cy="260" rx="224" ry="72" transform="rotate(-28 268 260)" fill="none" stroke="url(#ak-ring)" stroke-width="1.5"/>
-                <circle class="ak-node" cx="465" cy="156" r="3.5" fill="#7bffc8"/>
-                <circle class="ak-node n2" cx="72" cy="364" r="2.8" fill="#00dc82"/>
-              </g>
-
-              <!-- Işık Anka heykeli -->
-              <g class="ak-bird">
-                <!-- Akan kuyruk kurdeleleri -->
-                <g class="ak-tail">
-                  <path fill="url(#ak-tail)" d="M234 316 C188 352 132 372 78 394 C58 402 44 414 34 432 C56 418 78 410 108 402 C156 388 202 364 242 330 Z"/>
-                  <path fill="url(#ak-tail)" opacity=".88" d="M244 324 C206 376 164 422 114 462 C96 476 80 486 64 494 C88 486 112 474 136 456 C184 420 222 376 252 332 Z"/>
-                  <path fill="none" stroke="#9dffd8" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" d="M250 332 C228 388 198 440 156 496"/>
-                  <path fill="none" stroke="#00dc82" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round" d="M226 320 C172 350 118 364 62 374"/>
-                </g>
-
-                <!-- Arka kanat (derinlik katmanı) -->
-                <g class="ak-wing-far">
-                  <path fill="url(#ak-far)" d="M312 222 C292 162 248 112 178 66 C214 122 242 166 264 212 Z"/>
-                  <path fill="url(#ak-far)" opacity=".8" d="M294 236 C252 184 198 148 122 122 C172 164 214 198 258 238 Z"/>
-                </g>
-
-                <!-- Gövde, zarif yükselen boyun ve baş -->
-                <path class="ak-torso" fill="url(#ak-body)" d="M214 342 C256 320 294 290 326 246 C342 224 356 200 370 180 C376 168 388 162 400 164 C409 165 415 170 426 177 L406 184 C401 193 391 200 380 203 C362 226 346 254 326 280 C294 322 252 346 214 342 Z"/>
-                <!-- Göğüs ışık hattı -->
-                <path fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="2.4" stroke-linecap="round" d="M276 296 C312 264 342 228 370 184"/>
-
-                <!-- Taç tüyleri -->
-                <g class="ak-crest">
-                  <path fill="url(#ak-blade-1)" d="M376 168 C362 140 344 116 314 96 C334 124 352 146 364 172 Z"/>
-                  <path fill="url(#ak-blade-2)" d="M386 164 C382 134 372 108 352 84 C362 114 370 138 374 166 Z"/>
-                </g>
-
-                <!-- Göz (keskin geometrik form) -->
-                <path d="M385 172 Q393 168 400 173 Q393 177 385 172 Z" fill="#08140f"/>
-                <circle cx="394.5" cy="171.6" r="1.3" fill="#b8ffe2"/>
-
-                <!-- Ana kanat: birleşik ışık zarı + 5 aerodinamik kanat yaprağı -->
-                <g class="ak-wing">
-                  <path fill="url(#ak-blade-3)" opacity=".28" d="M312 224 C290 162 252 126 208 112 C180 144 156 176 142 214 C186 244 232 268 272 278 Z"/>
-                  <path fill="url(#ak-blade-1)" stroke="#e6fff4" stroke-opacity=".6" stroke-width=".9" d="M322 222 C314 146 280 78 210 22 C240 94 264 156 282 216 Z"/>
-                  <path fill="url(#ak-blade-2)" stroke="#c8ffe8" stroke-opacity=".5" stroke-width=".85" d="M308 232 C282 162 232 102 150 56 C192 122 232 178 270 234 Z"/>
-                  <path fill="url(#ak-blade-2)" stroke="#a6ffd8" stroke-opacity=".45" stroke-width=".8" d="M296 246 C246 188 182 144 96 114 C150 168 206 210 262 252 Z"/>
-                  <path fill="url(#ak-blade-3)" stroke="#7bffc8" stroke-opacity=".4" stroke-width=".75" d="M284 262 C220 222 150 194 68 184 C128 224 190 254 254 274 Z"/>
-                  <path fill="url(#ak-blade-3)" opacity=".88" d="M272 278 C216 262 158 256 102 262 C156 282 210 294 256 292 Z"/>
-                  <!-- İnce kanat damarları (mimari çizgi hissi) -->
-                  <g fill="none" stroke="#042619" stroke-opacity=".34" stroke-width="1.2" stroke-linecap="round">
-                    <path d="M306 208 C286 144 260 90 220 38"/>
-                    <path d="M290 224 C252 164 208 116 160 72"/>
-                    <path d="M276 242 C226 196 172 158 110 128"/>
-                    <path d="M264 262 C206 234 146 210 84 194"/>
-                  </g>
-                </g>
-
-                <!-- Yükselen ışık kıvılcımları -->
-                <g class="ak-sparks" color="#7bffc8">
-                  <use class="sp s1" href="#i-spark" x="196" y="4" width="24" height="24"/>
-                  <use class="sp s2" href="#i-spark" x="108" y="46" width="16" height="16"/>
-                  <use class="sp s3" href="#i-spark" x="48" y="106" width="14" height="14"/>
-                  <use class="sp s4" href="#i-spark" x="424" y="128" width="18" height="18"/>
-                  <circle cx="96" cy="442" r="2.6" fill="#00dc82" opacity=".8"/>
-                  <circle cx="152" cy="498" r="2.2" fill="#9dffd8" opacity=".75"/>
-                  <circle cx="40" cy="428" r="2" fill="#00dc82" opacity=".7"/>
-                </g>
-              </g>
-            </svg>
+                <ellipse cx="216" cy="232" rx="198" ry="64" transform="rotate(-28 216 232)" fill="none" stroke="rgba(0,220,130,0.42)" stroke-width="1.5"/>
+                <circle class="sofia-node" cx="388" cy="134" r="3.5" fill="#7bffc8"/>
+                <circle class="sofia-node n2" cx="45" cy="332" r="2.8" fill="#00dc82"/>
+              </svg>
+              <div class="sofia-float">
+                <img class="sofia-character" src="assets/img/sofia.webp" alt="" width="432" height="1007" fetchpriority="high" />
+              </div>
+              <svg class="sofia-sparks" viewBox="0 0 432 446" color="#7bffc8">
+                <use class="sp s1" href="#i-spark" x="186" y="0" width="24" height="24"/>
+                <use class="sp s2" href="#i-spark" x="90" y="72" width="16" height="16"/>
+                <use class="sp s3" href="#i-spark" x="34" y="164" width="14" height="14"/>
+                <use class="sp s4" href="#i-spark" x="382" y="100" width="18" height="18"/>
+                <circle cx="86" cy="406" r="2.6" fill="#00dc82" opacity=".8"/>
+                <circle cx="350" cy="378" r="2.2" fill="#9dffd8" opacity=".75"/>
+              </svg>
+            </div>
           </div>
         </div>
 
@@ -280,7 +165,7 @@
     <!-- ===================== EKOSİSTEM / SENARYOLAR (beyaz levha) ===================== -->
     <section class="sheet sheet-white" id="senaryolar" aria-labelledby="scenHead">
       <div class="sec-head">
-        <h2 class="sec-title" id="scenHead"><img class="sec-mark" src="assets/img/logo.svg" alt="" width="36" height="36" /><span data-split>Üç araç, <em>tek hafıza.</em></span></h2>
+        <h2 class="sec-title" id="scenHead"><img class="sec-mark" src="assets/img/logo.svg?v=4" alt="" width="36" height="36" /><span data-split>Üç araç, <em>tek hafıza.</em></span></h2>
         <p class="sec-sub" data-split>Sıfırdan stüdyo kur, alıştığın editörü hızlandır ya da terminalden otomasyona geç.</p>
       </div>
 
@@ -504,7 +389,7 @@
       <div class="wrap">
         <div class="st-head">
           <div class="st-head-text">
-            <h2 class="sec-title left" id="stHead"><img class="sec-mark" src="assets/img/logo.svg" alt="" width="36" height="36" /><span data-split>Fikirden yayına, <em>dört durak.</em></span></h2>
+            <h2 class="sec-title left" id="stHead"><img class="sec-mark" src="assets/img/logo.svg?v=4" alt="" width="36" height="36" /><span data-split>Fikirden yayına, <em>dört durak.</em></span></h2>
             <p class="sec-sub left" data-split>Her aşama bir sonrakinin bağlamını taşır; tekrar anlatmaya gerek kalmaz.</p>
           </div>
           <div class="st-head-cta" data-reveal>
@@ -725,18 +610,18 @@
     <!-- ===================== İNDİR (beyaz levha) ===================== -->
     <section class="sheet sheet-white dl" id="indir" aria-labelledby="dlHead">
       <div class="sec-head left-text">
-        <h2 class="sec-title left" id="dlHead"><img class="sec-mark" src="assets/img/logo.svg" alt="" width="36" height="36" /><span data-split>AnkaSofia'yı <em>indir.</em></span></h2>
+        <h2 class="sec-title left" id="dlHead"><img class="sec-mark" src="assets/img/logo.svg?v=4" alt="" width="36" height="36" /><span data-split>AnkaSofia'yı <em>indir.</em></span></h2>
         <p class="sec-sub left" data-split>macOS ve Windows için masaüstü kurulumları hazır.</p>
       </div>
       <div class="dl-grid">
         <article class="dl-card" data-os="mac" data-reveal style="--i:0">
           <div class="dl-card-head"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laptop"/></svg><h3>macOS 11.0+</h3><span class="os-chip">Sisteminiz için</span></div>
-          <div class="dl-row"><div><b>Apple Silicon</b><span>.dmg kurulum paketi (ARM64)</span></div><a href="#" class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
-          <div class="dl-row"><div><b>Intel Mac</b><span>.dmg kurulum paketi (x64)</span></div><a href="#" class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
+          <div class="dl-row"><div><b>Apple Silicon</b><span>.dmg kurulum paketi (ARM64)</span></div><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı." class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
+          <div class="dl-row"><div><b>Intel Mac</b><span>.dmg kurulum paketi (x64)</span></div><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı." class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
         </article>
         <article class="dl-card" data-os="win" data-reveal style="--i:1">
           <div class="dl-card-head"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-desktop"/></svg><h3>Windows 10, 11</h3><span class="os-chip">Sisteminiz için</span></div>
-          <div class="dl-row"><div><b>Windows (x64)</b><span>Masaüstü kurulum sihirbazı</span></div><a href="#" class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
+          <div class="dl-row"><div><b>Windows (x64)</b><span>Masaüstü kurulum sihirbazı</span></div><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı." class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
           <p class="dl-note">VS Code ayarlarını ilk açılışta içe aktarabilirsin. Linux desteği yol haritasındadır.</p>
         </article>
       </div>
@@ -772,36 +657,15 @@
           </div>
           <div class="cta-art" data-full-bleed aria-hidden="true">
             <svg class="cta-svg" viewBox="0 0 720 380" preserveAspectRatio="xMidYMid slice">
-              <!-- Mimari ufuk halkaları -->
               <circle cx="490" cy="195" r="245" fill="none" stroke="rgba(25,26,35,0.10)" stroke-width="1.2" stroke-dasharray="4 10"/>
               <circle cx="490" cy="195" r="175" fill="none" stroke="rgba(0,122,76,0.20)" stroke-width="1.2"/>
               <ellipse cx="490" cy="195" rx="260" ry="74" transform="rotate(-18 490 195)" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
-
-              <!-- Yükselen heykelsi Anka silüeti (koyu mürekkep + nane ışık kenarı) -->
-              <g class="cta-float" transform="translate(244 -2) scale(0.72)">
-                <!-- Kuyruk kurdeleleri -->
-                <path fill="url(#cta-blade)" opacity=".35" d="M234 316 C188 352 132 372 78 394 C58 402 44 414 34 432 C56 418 78 410 108 402 C156 388 202 364 242 330 Z"/>
-                <path fill="url(#cta-blade-light)" opacity=".75" d="M244 324 C206 376 164 422 114 462 C96 476 80 486 64 494 C88 486 112 474 136 456 C184 420 222 376 252 332 Z"/>
-                <!-- Arka kanat -->
-                <path fill="#191a23" opacity=".22" d="M312 222 C292 162 248 112 178 66 C214 122 242 166 264 212 Z"/>
-                <!-- Gövde -->
-                <path fill="url(#cta-body)" d="M214 342 C256 320 294 290 326 246 C342 224 356 200 370 180 C376 168 388 162 400 164 C409 165 415 170 426 177 L406 184 C401 193 391 200 380 203 C362 226 346 254 326 280 C294 322 252 346 214 342 Z"/>
-                <path fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round" d="M276 296 C312 264 342 228 370 184"/>
-                <!-- Taç -->
-                <path fill="#191a23" d="M376 168 C362 140 344 116 314 96 C334 124 352 146 364 172 Z"/>
-                <path fill="#007a4c" d="M386 164 C382 134 372 108 352 84 C362 114 370 138 374 166 Z"/>
-                <!-- Ana kanat yaprakları -->
-                <path fill="url(#cta-blade-light)" opacity=".26" d="M312 224 C290 162 252 126 208 112 C180 144 156 176 142 214 C186 244 232 268 272 278 Z"/>
-                <path fill="url(#cta-blade-light)" d="M322 222 C314 146 280 78 210 22 C240 94 264 156 282 216 Z"/>
-                <path fill="url(#cta-blade)" d="M308 232 C282 162 232 102 150 56 C192 122 232 178 270 234 Z"/>
-                <path fill="url(#cta-blade-light)" opacity=".92" d="M296 246 C246 188 182 144 96 114 C150 168 206 210 262 252 Z"/>
-                <path fill="url(#cta-blade)" opacity=".88" d="M284 262 C220 222 150 194 68 184 C128 224 190 254 254 274 Z"/>
-                <path fill="#191a23" opacity=".68" d="M272 278 C216 262 158 256 102 262 C156 282 210 294 256 292 Z"/>
-              </g>
-
               <path class="cta-star" d="M640 72l3.5 10.5 10.5 3.5-10.5 3.5-3.5 10.5-3.5-10.5-10.5-3.5 10.5-3.5z" fill="#191a23"/>
               <path class="cta-star s2" d="M320 96l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z" fill="#007a4c"/>
             </svg>
+            <div class="cta-sofia">
+              <img src="assets/img/sofia.webp" alt="" width="432" height="1007" loading="lazy" />
+            </div>
           </div>
         </div>
       </div>
@@ -813,17 +677,17 @@
     <div class="wrap">
       <div class="footer-head">
         <a href="#top" class="brand" aria-label="AnkaSofia ana sayfa">
-          <img src="assets/img/logo.svg" alt="" width="34" height="34" class="brand-mark" />
+          <img src="assets/img/logo.svg?v=4" alt="" width="34" height="34" class="brand-mark" />
           <span class="brand-text">AnkaSofia</span>
         </a>
         <p class="footer-tag">Fikirden yayına, kendi akışında.</p>
         <a href="#top" class="to-top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg><span data-roll aria-hidden="true">Başa dön</span></a>
       </div>
       <div class="footer-grid">
-        <div class="footer-col" data-reveal style="--i:0"><h3>Yasal</h3><ul><li><a href="#">Gizlilik Politikası</a></li><li><a href="#">Hizmet Şartları</a></li><li><a href="#">Kurumsal Gizlilik</a></li></ul></div>
-        <div class="footer-col" data-reveal style="--i:1"><h3>Dokümanlar</h3><ul><li><a href="#">IDE Dokümanları</a></li><li><a href="#">CLI Dokümanları</a></li></ul></div>
-        <div class="footer-col" data-reveal style="--i:2"><h3>İndir</h3><ul><li><a href="#indir">IDE'yi İndir</a></li><li><a href="#">CLI'yi İndir</a></li></ul></div>
-        <div class="footer-col" data-reveal style="--i:3"><h3>İletişim</h3><ul><li><a href="#">Öneri ve Geri Bildirim</a></li><li><a href="#">İş Ortaklığı</a></li></ul></div>
+        <div class="footer-col" data-reveal style="--i:0"><h3>Yasal</h3><ul><li><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı.">Gizlilik Politikası</a></li><li><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı.">Hizmet Şartları</a></li><li><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı.">Kurumsal Gizlilik</a></li></ul></div>
+        <div class="footer-col" data-reveal style="--i:1"><h3>Dokümanlar</h3><ul><li><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı.">IDE Dokümanları</a></li><li><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı.">CLI Dokümanları</a></li></ul></div>
+        <div class="footer-col" data-reveal style="--i:2"><h3>İndir</h3><ul><li><a href="#indir">IDE'yi İndir</a></li><li><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı.">CLI'yi İndir</a></li></ul></div>
+        <div class="footer-col" data-reveal style="--i:3"><h3>İletişim</h3><ul><li><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı.">Öneri ve Geri Bildirim</a></li><li><a href="#durum" data-notice="Bu bağlantı henüz yayınlanmadı.">İş Ortaklığı</a></li></ul></div>
       </div>
       <div class="wordmark" id="wordmark" aria-hidden="true"><span style="--i:0">A</span><span style="--i:1">N</span><span style="--i:2">K</span><span style="--i:3">A</span><span style="--i:4">S</span><span style="--i:5">O</span><span style="--i:6">F</span><span style="--i:7">I</span><span style="--i:8">A</span></div>
       <div class="footer-bottom">
@@ -832,6 +696,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=3"></script>
+  <div class="site-notice" id="durum" role="status" aria-live="polite"></div>
+  <script type="module" src="assets/js/main.js?v=4"></script>
 </body>
 </html>
