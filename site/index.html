@@ -1,39 +1,121 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-zcode-design>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AnkaSofia — Yapay Zekâ Destekli Geliştirme Ekosistemi</title>
-  <meta name="description" content="AnkaSofia; planlama, tasarım, kodlama ve dağıtımı tek çatı altında birleştiren yapay zekâ destekli geliştirme ekosistemi." />
+  <meta name="description" content="AnkaSofia; mimari analiz, arayüz tasarımı, kodlama ve dağıtımı tek akışta birleştiren yapay zekâ destekli geliştirme ekosistemi." />
   <meta property="og:title" content="AnkaSofia — Yapay Zekâ Destekli Geliştirme Ekosistemi" />
-  <meta property="og:description" content="Fikirden yayına: planla, tasarla, geliştir, tek tıkla dağıt." />
+  <meta property="og:description" content="IDE Stüdyosu, Editör Eklentisi ve Terminal CLI ile fikirden yayına tek akışta." />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
 </head>
 <body>
+
+  <!-- ===================== SVG SPRITE (ikonlar + gradyanlar) ===================== -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Hero Işık Anka gradyanları -->
+      <radialGradient id="ak-aura" cx=".54" cy=".47" r=".48">
+        <stop offset="0" stop-color="#00dc82" stop-opacity=".28"/>
+        <stop offset=".55" stop-color="#00b368" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#00dc82" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ak-body" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#008a54"/>
+        <stop offset=".42" stop-color="#1be896"/>
+        <stop offset=".82" stop-color="#d8fff0"/>
+        <stop offset="1" stop-color="#ffffff"/>
+      </linearGradient>
+      <linearGradient id="ak-blade-1" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#009c5e" stop-opacity=".95"/>
+        <stop offset=".5" stop-color="#00e88d"/>
+        <stop offset="1" stop-color="#eafff6"/>
+      </linearGradient>
+      <linearGradient id="ak-blade-2" x1="1" y1=".9" x2="0" y2=".1">
+        <stop offset="0" stop-color="#007d4b" stop-opacity=".92"/>
+        <stop offset=".55" stop-color="#00dc82" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#b8ffe2"/>
+      </linearGradient>
+      <linearGradient id="ak-blade-3" x1="1" y1=".5" x2="0" y2=".5">
+        <stop offset="0" stop-color="#005e38" stop-opacity=".88"/>
+        <stop offset=".6" stop-color="#00b870" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#7bffc8"/>
+      </linearGradient>
+      <linearGradient id="ak-far" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#04291b" stop-opacity=".9"/>
+        <stop offset=".6" stop-color="#006d44" stop-opacity=".72"/>
+        <stop offset="1" stop-color="#00c476" stop-opacity=".55"/>
+      </linearGradient>
+      <linearGradient id="ak-tail" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5cffbe"/>
+        <stop offset=".5" stop-color="#00dc82" stop-opacity=".75"/>
+        <stop offset="1" stop-color="#00dc82" stop-opacity=".06"/>
+      </linearGradient>
+      <linearGradient id="ak-ring" x1="0" y1=".5" x2="1" y2=".5">
+        <stop offset="0" stop-color="#00dc82" stop-opacity="0"/>
+        <stop offset=".3" stop-color="#00dc82" stop-opacity=".55"/>
+        <stop offset=".7" stop-color="#ffffff" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#00dc82" stop-opacity="0"/>
+      </linearGradient>
+
+      <!-- CTA (açık nane bandı) Anka gradyanları -->
+      <linearGradient id="cta-body" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#191a23"/>
+        <stop offset=".65" stop-color="#103828"/>
+        <stop offset="1" stop-color="#007a4c"/>
+      </linearGradient>
+      <linearGradient id="cta-blade" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#191a23"/>
+        <stop offset=".55" stop-color="#0e4a33"/>
+        <stop offset="1" stop-color="#00a868"/>
+      </linearGradient>
+      <linearGradient id="cta-blade-light" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#007a4c" stop-opacity=".85"/>
+        <stop offset=".6" stop-color="#00dc82" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#ffffff"/>
+      </linearGradient>
+
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="currentColor"/></symbol>
+      <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 3.8C16 4 11.4 6.4 8.2 10.6c-2.2 2.9-3.1 6-3.4 8.6l1.7.2c.4-1.7 1.1-3.3 2.1-4.7 2.8.5 5.9-.5 8.1-2.8 2.4-2.4 3.6-5.6 3.5-8.1zm-9.6 8.9c1.9-2.2 4.4-4 7.1-4.8-.6 2.3-2 4.4-4.1 5.6-1 .6-2 .9-3 .9z" fill="currentColor"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M19.4 7.9c0 .3.1.6.3.9l1.6 1.5a2.4 2.4 0 0 1 0 3.4l-1.6 1.6a1 1 0 0 1-.8.3c-.5-.1-.8-.5-1-.9a2.5 2.5 0 1 0-3.2 3.2c.4.2.9.5 1 1a1 1 0 0 1-.3.8l-1.6 1.6a2.4 2.4 0 0 1-3.4 0l-1.6-1.6a1 1 0 0 0-.9-.3c-.5.1-.8.5-1 1a2.5 2.5 0 1 1-3.2-3.2c.5-.2.9-.5 1-1a1 1 0 0 0-.3-.9l-1.6-1.6a2.4 2.4 0 0 1 0-3.4L4.2 8.8a1 1 0 0 1 .9-.3c.5 0 .9.5 1.1 1a2.5 2.5 0 1 0 3.3-3.3c-.5-.2-1-.6-1-1.1a1 1 0 0 1 .2-.9l1.6-1.6a2.4 2.4 0 0 1 3.4 0l1.6 1.6c.2.2.5.3.8.3.5-.1.9-.5 1-1a2.5 2.5 0 1 1 3.3 3.3c-.5.2-1 .6-1 1.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9.5 9v11" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 19h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
 
   <!-- ===================== NAV ===================== -->
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a href="#top" class="brand" aria-label="AnkaSofia ana sayfa">
-        <img src="assets/img/logo.svg" alt="AnkaSofia" class="brand-logo" />
-        <span class="brand-name">AnkaSofia</span>
+        <img src="assets/img/logo.svg" alt="" width="34" height="34" class="brand-mark" />
+        <span class="brand-text">AnkaSofia</span>
       </a>
-      <nav class="nav-links" id="navLinks" aria-label="Ana menü">
-        <a href="#asamalar">Aşamalar</a>
-        <a href="#senaryolar">Senaryolar</a>
-        <a href="#ozellikler">Özellikler</a>
-        <a href="#indir">İndir</a>
-        <a href="#sss">SSS</a>
+      <nav class="nav-menu" id="navMenu" aria-label="Ana menü">
+        <a class="nav-link" href="#senaryolar" data-roll>Ekosistem</a>
+        <a class="nav-link" href="#asamalar" data-roll>Akış</a>
+        <a class="nav-link" href="#ozellikler" data-roll>Yetenekler</a>
+        <a class="nav-link" href="#indir" data-roll>İndir</a>
+        <a class="nav-link" href="#sss" data-roll>SSS</a>
       </nav>
       <div class="nav-actions">
-        <a href="#" class="btn btn-ghost">Giriş</a>
-        <a href="#indir" class="btn btn-mint">İndir <span class="arrow">↗</span></a>
-        <button class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+        <a href="#" class="pill pill-dark" data-roll>Giriş</a>
+        <a href="#indir" class="pill pill-light" data-roll>İndir</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -41,297 +123,715 @@
   <main id="top">
 
     <!-- ===================== HERO (siyah) ===================== -->
-    <section class="hero">
-      <div class="hero-words" aria-hidden="true">
-        <span>Tasarım</span><span>Figma</span><span>Bulut</span><span>Ajan</span>
-        <span>CLI</span><span>Dağıtım</span><span>PRD</span><span>Önizleme</span>
-      </div>
-
-      <div class="hero-inner">
-        <div class="hero-text">
-          <h1 class="hero-title">
-            <em class="serif">Kurduğun Yerde</em><br />
-            <strong>Kodla.</strong>
-          </h1>
-          <p class="hero-sub">
-            AnkaSofia; planlamadan dağıtıma uzanan uçtan uca, yapay zekâ destekli
-            full-stack geliştirme ekosistemi. Eklentiler, IDE ve CLI tek çatı altında.
-          </p>
-          <div class="hero-cta">
-            <a href="#indir" class="btn btn-mint btn-lg">AnkaSofia'yı Edin <span class="arrow">↗</span></a>
-            <a href="#asamalar" class="btn btn-line btn-lg">Nasıl Çalışır?</a>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-side" aria-hidden="true">
+          <div class="word-cloud">
+            <span style="--x:84%;--y:22%;--r:-90deg">Mimari</span>
+            <span style="--x:30%;--y:29%;--r:22deg">Figma</span>
+            <span style="--x:14%;--y:48%;--r:18deg">Hafıza</span>
+            <span style="--x:84%;--y:46%;--r:0deg">Ajan</span>
+            <span style="--x:8%;--y:64%;--r:0deg">CLI</span>
+            <span style="--x:48%;--y:60%;--r:0deg">Şema</span>
+            <span style="--x:14%;--y:79%;--r:0deg">Test</span>
+            <span style="--x:82%;--y:76%;--r:0deg">Önizleme</span>
+            <span style="--x:34%;--y:92%;--r:0deg">Bileşen</span>
+            <span style="--x:78%;--y:92%;--r:0deg">Sandbox</span>
           </div>
-        </div>
 
-        <!-- Maskot: özgün SVG robot -->
-        <div class="robot-wrap" aria-hidden="true">
-          <div class="robot-float">
-            <svg class="robot" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3ea"/>
-                </linearGradient>
-                <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#161b26"/><stop offset="1" stop-color="#05070c"/>
-                </linearGradient>
-              </defs>
-              <!-- anten -->
-              <line class="antenna" x1="150" y1="46" x2="150" y2="18" stroke="#c9cfd9" stroke-width="6" stroke-linecap="round"/>
-              <circle class="antenna-tip" cx="150" cy="14" r="8" fill="#00dc82"/>
-              <!-- kulaklar -->
-              <rect x="36" y="96" width="26" height="58" rx="13" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
-              <rect x="238" y="96" width="26" height="58" rx="13" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
-              <!-- kafa -->
-              <rect x="56" y="46" width="188" height="140" rx="60" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
-              <!-- vizör -->
-              <rect x="76" y="70" width="148" height="92" rx="42" fill="url(#visor)"/>
-              <!-- gözler -->
-              <g class="eyes" fill="#00dc82">
-                <path class="eye" d="M104 96 l16 20 -16 20 10 0 16 -20 -16 -20 z"/>
-                <path class="eye" d="M186 96 l-16 20 16 20 -10 0 -16 -20 16 -20 z"/>
+          <!-- Özgün görsel: Işık Anka & Sofia usturlap halkaları -->
+          <div class="hero-stage">
+            <div class="stage-glow"></div>
+            <svg class="anka-art" viewBox="0 0 520 540" focusable="false">
+              <!-- Arka plan aura -->
+              <circle cx="275" cy="255" r="220" fill="url(#ak-aura)"/>
+
+              <!-- Usturlap yörünge halkaları (Sofia: düzen ve mimari) -->
+              <g class="ak-orbits">
+                <circle class="ak-ring-outer" cx="268" cy="260" r="204" fill="none" stroke="rgba(0,220,130,0.22)" stroke-width="1" stroke-dasharray="3 10"/>
+                <circle cx="268" cy="260" r="154" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+                <!-- Derece çentikleri -->
+                <g stroke="rgba(0,220,130,0.45)" stroke-width="1.2" stroke-linecap="round">
+                  <line x1="268" y1="98" x2="268" y2="112"/>
+                  <line x1="268" y1="408" x2="268" y2="422"/>
+                  <line x1="106" y1="260" x2="120" y2="260"/>
+                  <line x1="416" y1="260" x2="430" y2="260"/>
+                </g>
+                <ellipse cx="268" cy="260" rx="224" ry="72" transform="rotate(-28 268 260)" fill="none" stroke="url(#ak-ring)" stroke-width="1.5"/>
+                <circle class="ak-node" cx="465" cy="156" r="3.5" fill="#7bffc8"/>
+                <circle class="ak-node n2" cx="72" cy="364" r="2.8" fill="#00dc82"/>
               </g>
-              <!-- gövde -->
-              <rect x="92" y="196" width="116" height="86" rx="36" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
-              <rect x="118" y="216" width="64" height="14" rx="7" fill="#0a0c10"/>
-              <rect class="chest-led" x="126" y="219" width="48" height="8" rx="4" fill="#00dc82"/>
-              <!-- kollar -->
-              <g class="arm arm-l"><rect x="48" y="206" width="34" height="64" rx="17" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/></g>
-              <g class="arm arm-r"><rect x="218" y="206" width="34" height="64" rx="17" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/></g>
-              <!-- bacaklar -->
-              <rect x="104" y="286" width="34" height="40" rx="15" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
-              <rect x="162" y="286" width="34" height="40" rx="15" fill="url(#body)" stroke="#b9c0cc" stroke-width="3"/>
+
+              <!-- Işık Anka heykeli -->
+              <g class="ak-bird">
+                <!-- Akan kuyruk kurdeleleri -->
+                <g class="ak-tail">
+                  <path fill="url(#ak-tail)" d="M234 316 C188 352 132 372 78 394 C58 402 44 414 34 432 C56 418 78 410 108 402 C156 388 202 364 242 330 Z"/>
+                  <path fill="url(#ak-tail)" opacity=".88" d="M244 324 C206 376 164 422 114 462 C96 476 80 486 64 494 C88 486 112 474 136 456 C184 420 222 376 252 332 Z"/>
+                  <path fill="none" stroke="#9dffd8" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" d="M250 332 C228 388 198 440 156 496"/>
+                  <path fill="none" stroke="#00dc82" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round" d="M226 320 C172 350 118 364 62 374"/>
+                </g>
+
+                <!-- Arka kanat (derinlik katmanı) -->
+                <g class="ak-wing-far">
+                  <path fill="url(#ak-far)" d="M312 222 C292 162 248 112 178 66 C214 122 242 166 264 212 Z"/>
+                  <path fill="url(#ak-far)" opacity=".8" d="M294 236 C252 184 198 148 122 122 C172 164 214 198 258 238 Z"/>
+                </g>
+
+                <!-- Gövde, zarif yükselen boyun ve baş -->
+                <path class="ak-torso" fill="url(#ak-body)" d="M214 342 C256 320 294 290 326 246 C342 224 356 200 370 180 C376 168 388 162 400 164 C409 165 415 170 426 177 L406 184 C401 193 391 200 380 203 C362 226 346 254 326 280 C294 322 252 346 214 342 Z"/>
+                <!-- Göğüs ışık hattı -->
+                <path fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="2.4" stroke-linecap="round" d="M276 296 C312 264 342 228 370 184"/>
+
+                <!-- Taç tüyleri -->
+                <g class="ak-crest">
+                  <path fill="url(#ak-blade-1)" d="M376 168 C362 140 344 116 314 96 C334 124 352 146 364 172 Z"/>
+                  <path fill="url(#ak-blade-2)" d="M386 164 C382 134 372 108 352 84 C362 114 370 138 374 166 Z"/>
+                </g>
+
+                <!-- Göz (keskin geometrik form) -->
+                <path d="M385 172 Q393 168 400 173 Q393 177 385 172 Z" fill="#08140f"/>
+                <circle cx="394.5" cy="171.6" r="1.3" fill="#b8ffe2"/>
+
+                <!-- Ana kanat: birleşik ışık zarı + 5 aerodinamik kanat yaprağı -->
+                <g class="ak-wing">
+                  <path fill="url(#ak-blade-3)" opacity=".28" d="M312 224 C290 162 252 126 208 112 C180 144 156 176 142 214 C186 244 232 268 272 278 Z"/>
+                  <path fill="url(#ak-blade-1)" stroke="#e6fff4" stroke-opacity=".6" stroke-width=".9" d="M322 222 C314 146 280 78 210 22 C240 94 264 156 282 216 Z"/>
+                  <path fill="url(#ak-blade-2)" stroke="#c8ffe8" stroke-opacity=".5" stroke-width=".85" d="M308 232 C282 162 232 102 150 56 C192 122 232 178 270 234 Z"/>
+                  <path fill="url(#ak-blade-2)" stroke="#a6ffd8" stroke-opacity=".45" stroke-width=".8" d="M296 246 C246 188 182 144 96 114 C150 168 206 210 262 252 Z"/>
+                  <path fill="url(#ak-blade-3)" stroke="#7bffc8" stroke-opacity=".4" stroke-width=".75" d="M284 262 C220 222 150 194 68 184 C128 224 190 254 254 274 Z"/>
+                  <path fill="url(#ak-blade-3)" opacity=".88" d="M272 278 C216 262 158 256 102 262 C156 282 210 294 256 292 Z"/>
+                  <!-- İnce kanat damarları (mimari çizgi hissi) -->
+                  <g fill="none" stroke="#042619" stroke-opacity=".34" stroke-width="1.2" stroke-linecap="round">
+                    <path d="M306 208 C286 144 260 90 220 38"/>
+                    <path d="M290 224 C252 164 208 116 160 72"/>
+                    <path d="M276 242 C226 196 172 158 110 128"/>
+                    <path d="M264 262 C206 234 146 210 84 194"/>
+                  </g>
+                </g>
+
+                <!-- Yükselen ışık kıvılcımları -->
+                <g class="ak-sparks" color="#7bffc8">
+                  <use class="sp s1" href="#i-spark" x="196" y="4" width="24" height="24"/>
+                  <use class="sp s2" href="#i-spark" x="108" y="46" width="16" height="16"/>
+                  <use class="sp s3" href="#i-spark" x="48" y="106" width="14" height="14"/>
+                  <use class="sp s4" href="#i-spark" x="424" y="128" width="18" height="18"/>
+                  <circle cx="96" cy="442" r="2.6" fill="#00dc82" opacity=".8"/>
+                  <circle cx="152" cy="498" r="2.2" fill="#9dffd8" opacity=".75"/>
+                  <circle cx="40" cy="428" r="2" fill="#00dc82" opacity=".7"/>
+                </g>
+              </g>
             </svg>
-            <!-- yazan kod baloncukları -->
-            <div class="code-bubbles">
-              <span style="--d:0s">git push</span>
-              <span style="--d:1.6s">deploy ✓</span>
-              <span style="--d:3.2s">build ✓</span>
-            </div>
           </div>
-          <div class="robot-shadow"></div>
         </div>
-      </div>
 
-      <!-- IDE maketi -->
-      <div class="ide-window reveal" aria-hidden="true">
-        <div class="ide-titlebar">
-          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-          <span class="ide-filename">proje — AnkaSofia IDE</span>
-        </div>
-        <div class="ide-body">
-          <aside class="ide-sidebar">
-            <div class="ide-tree-title">PROJE</div>
-            <div class="ide-tree-item active">src/App.tsx</div>
-            <div class="ide-tree-item">src/api.ts</div>
-            <div class="ide-tree-item">src/styles.css</div>
-            <div class="ide-tree-item">package.json</div>
-          </aside>
-          <div class="ide-editor">
-            <pre class="code"><span class="c-k">import</span> { createApp } <span class="c-k">from</span> <span class="c-s">'ankasofia'</span>;
+        <div class="hero-main">
+          <h1 class="hero-title" id="heroTitle" data-split>Kurduğun Yerde <em>Kodla.</em></h1>
+          <p class="type-line" id="typeLine" data-phrases='["Analiz, tasarım ve kod tek akışta","Proje hafızasıyla tutarlı ajanlar","Fikirden canlı ürüne sıfır kopukluk"]'><span id="typeText">Analiz, tasarım ve kod tek akışta</span><span class="caret" aria-hidden="true"></span></p>
 
-<span class="c-c">// AnkaSofia AI: e-ticaret ana sayfası oluştur</span>
-<span class="c-k">const</span> app = <span class="c-f">createApp</span>({
-  name: <span class="c-s">'magaza'</span>,
-  ai: { agent: <span class="c-s">'sofia'</span>, autoDeploy: <span class="c-n">true</span> }
-});
-
-app.<span class="c-f">build</span>().<span class="c-f">then</span>(deploy =&gt; console.<span class="c-f">log</span>(<span class="c-s">'Yayında ✓'</span>));</pre>
+          <div class="hero-actions" data-reveal style="--d:.45s">
+            <a href="#indir" class="btn-special">
+              <span class="bs-prefix"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-feather"/></svg></span>
+              <span class="bs-text">AnkaSofia'yı Edin</span>
+              <span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a href="#asamalar" class="btn-outline" data-roll>Akışı İncele</a>
           </div>
-          <aside class="ide-chat">
-            <div class="ide-chat-title">ANKASOFIA AI</div>
-            <div class="chat-msg user">Bana bir e-ticaret sitesi kurar mısın?</div>
-            <div class="chat-msg ai">PRD hazır, tasarım üretildi, kod yazılıyor… <span class="pulse"></span></div>
-          </aside>
-        </div>
-      </div>
-    </section>
 
-    <!-- ===================== AŞAMALAR (beyaz levha) ===================== -->
-    <section class="sheet sheet-white" id="asamalar">
-      <div class="container">
-        <h2 class="mega-title reveal"><em class="serif">Üç aşama,</em> <strong>tek akış.</strong></h2>
-        <p class="section-sub reveal">Fikirden canlı ürüne — her aşamada yapay zekâ yanında.</p>
+          <div class="hero-foot">
+            <i class="cross-v" aria-hidden="true"></i><i class="cross-h" aria-hidden="true"></i>
+            <p class="hero-desc" data-split>AnkaSofia; IDE stüdyosu, editör eklentisi ve terminal CLI'siyle ürün geliştirmeyi tek bir akışta birleştirir. Mimari kararları sen ver, tekrarlayan işi ajana bırak.</p>
 
-        <div class="stage-grid">
-          <article class="stage-card reveal" style="--i:0">
-            <span class="stage-no">01</span>
-            <h3>Ürün Tasarım Aşaması</h3>
-            <div class="stage-visual"><div class="mini-window"><i></i><i></i><i></i><b>PRD.md</b><p class="mini-line w80"></p><p class="mini-line w60"></p><p class="mini-line w70"></p></div></div>
-            <p>Yapay zekâ, belirsiz fikirleri net ve standart gereksinim dokümanlarına dönüştürür; etkileşimli prototipler anında üretilir.</p>
-          </article>
-
-          <article class="stage-card reveal" style="--i:1">
-            <span class="stage-no">02</span>
-            <h3>Geliştirme ve Kodlama</h3>
-            <div class="stage-visual"><div class="mini-window"><i></i><i></i><i></i><b>App.tsx</b><p class="mini-line code w70"></p><p class="mini-line code w90"></p><p class="mini-line code w50"></p></div></div>
-            <p>Tasarımdan koda dönüşüm, hassas DOM hata ayıklama ve gerçek zamanlı eşitleme ile bakımı kolay kod üretilir.</p>
-          </article>
-
-          <article class="stage-card reveal" style="--i:2">
-            <span class="stage-no">03</span>
-            <h3>Dağıtım ve Doğrulama</h3>
-            <div class="stage-visual"><div class="mini-window"><i></i><i></i><i></i><b>Yayın</b><p class="mini-line ok w60"></p><p class="mini-line ok w80"></p><p class="mini-line ok w40"></p></div></div>
-            <p>Tek tıkla sandbox ortamına dağıtın, paylaşılabilir bağlantılar üretin, ekibinizle MVP'yi hızla doğrulayın.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== SENARYOLAR (lavanta levha) ===================== -->
-    <section class="sheet sheet-lavender" id="senaryolar">
-      <div class="container">
-        <h2 class="mega-title reveal"><em class="serif">Senaryonu</em> <strong>seç.</strong></h2>
-        <p class="section-sub reveal">Rolüne ve çalışma biçimine göre en iyi giriş noktasını belirle.</p>
-
-        <div class="scenario-grid">
-          <article class="scenario-card reveal" style="--i:0">
-            <span class="chip">Senaryo Bir</span>
-            <h3>Mevcut IDE'nde turbo verim</h3>
-            <p class="ideal">Ürün yöneticileri, tasarımcılar, full-stack geliştiriciler ve koda yeni başlayanlar için.</p>
-            <ul>
-              <li>Akıllı tamamlama ve ajan sekmesi</li>
-              <li>Sohbet ile bağlamsal kod önerileri</li>
-              <li>Kurumsal bilgi paneli</li>
-              <li>Eklenti ve komut ekosistemi</li>
-            </ul>
-            <a href="#indir" class="arrow-link">Keşfet <span>↗</span></a>
-          </article>
-
-          <article class="scenario-card reveal" style="--i:1">
-            <span class="chip">Senaryo İki</span>
-            <h3>Sıfırdan ürün stüdyosu</h3>
-            <p class="ideal">Fikrini hızla canlı ürüne çevirmek isteyen ekipler ve girişimler için.</p>
-            <ul>
-              <li>Doğal dilden PRD ve prototip</li>
-              <li>Figma'dan tek tıkla kod</li>
-              <li>Yerleşik arka uç servisleri</li>
-              <li>Tek tıkla dağıtım ve paylaşım</li>
-            </ul>
-            <a href="#indir" class="arrow-link">Keşfet <span>↗</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ÖZELLİKLER (siyah, dev başlık) ===================== -->
-    <section class="sheet sheet-black" id="ozellikler">
-      <div class="container">
-        <h2 class="mega-title light reveal"><em class="serif">Daha akıllı,</em><br /><strong>daha hızlı, daha iyi.</strong></h2>
-
-        <div class="feature-list">
-          <article class="feature-row reveal">
-            <span class="feature-no">01</span>
-            <div>
-              <h3>Doğal dille uçtan uca geliştirme</h3>
-              <p>"Bana bir e-ticaret sitesi kur" de; PRD, prototip, ön yüz, arka uç ve dağıtım tek akışta tamamlanır.</p>
+            <!-- Ürün demosu: kendi kendine oynayan IDE maketi -->
+            <div class="demo" id="demo" data-reveal style="--d:.7s">
+              <span class="demo-star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+              <div class="demo-screen">
+                <div class="demo-bar"><i></i><i></i><i></i><span>randevu-panel — AnkaSofia IDE</span></div>
+                <div class="demo-body">
+                  <pre class="demo-code"><code><span class="cl on" data-at="0"><i class="k">import</i> { app } <i class="k">from</i> <i class="s">'ankasofia'</i>;</span>
+<span class="cl on" data-at="0"></span>
+<span class="cl on" data-at="0"><i class="c">// randevu ve fatura modülü</i></span>
+<span class="cl on" data-at="0"><i class="k">const</i> proje = <i class="f">app</i>({</span>
+<span class="cl on" data-at="0">  name: <i class="s">'klinik-panel'</i>,</span>
+<span class="cl on" data-at="0">  hafiza: <i class="s">'mimari.md'</i></span>
+<span class="cl on" data-at="0">});</span>
+<span class="cl" data-at="1.4"></span>
+<span class="cl" data-at="1.6"><i class="k">await</i> proje.<i class="f">ship</i>(<i class="s">'sandbox'</i>);</span></code></pre>
+                  <div class="demo-chat">
+                    <div class="dc-title">SOFIA AJAN</div>
+                    <div class="dm me on" data-at="0">Randevu takvimi ve fatura ekranı ekle</div>
+                    <div class="dm ai on" data-at="0"><i class="ok"></i>Veri şeması hazır</div>
+                    <div class="dm ai" data-at="1.4"><i class="ok"></i>3 bileşen üretildi</div>
+                    <div class="dm ai" data-at="2.8"><i class="run"></i>Birim testler geçti</div>
+                    <div class="dm ai" data-at="4.4"><i class="ok"></i>Önizleme canlıda</div>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-foot">
+                <span class="demo-time" id="demoTime">00:20</span>
+                <button class="demo-toggle" id="demoToggle" aria-label="Demoyu duraklat" aria-pressed="false"><svg class="ic-play" viewBox="0 0 24 24"><use href="#i-play"/></svg><svg class="ic-pause" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+              </div>
             </div>
-          </article>
-          <article class="feature-row reveal">
-            <span class="feature-no">02</span>
-            <div>
-              <h3>Entegre arka uç, tek tıkla dağıtım</h3>
-              <p>Veritabanı, kimlik doğrulama ve API'ler yerleşik. Uygulaman birkaç adımda canlıda.</p>
-            </div>
-          </article>
-          <article class="feature-row reveal">
-            <span class="feature-no">03</span>
-            <div>
-              <h3>Figma'dan tek tıkla koda</h3>
-              <p>Tasarımı içe aktar; pikseli pikseline, bakımı kolay bileşen kodu üretilsin.</p>
-            </div>
-          </article>
-          <article class="feature-row reveal">
-            <span class="feature-no">04</span>
-            <div>
-              <h3>Bileşen kütüphanesi ve canlı düzenleme</h3>
-              <p>Önizlemede doğal dille stil ve yerleşim değiştir; sonucu anında gör.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== İNDİR (lavanta levha) ===================== -->
-    <section class="sheet sheet-lavender" id="indir">
-      <div class="container">
-        <h2 class="mega-title reveal"><em class="serif">AnkaSofia'yı</em> <strong>indir.</strong></h2>
-
-        <div class="dl-grid">
-          <div class="dl-card reveal" style="--i:0">
-            <h3>macOS 11.0+</h3>
-            <div class="dl-row"><div><b>MAC</b><span>.dmg (Apple Silicon)</span></div><a href="#" class="btn btn-dark">İndir</a></div>
-            <div class="dl-row"><div><b>MAC</b><span>.dmg (Intel)</span></div><a href="#" class="btn btn-dark">İndir</a></div>
-          </div>
-          <div class="dl-card reveal" style="--i:1">
-            <h3>Windows 10, 11</h3>
-            <div class="dl-row"><div><b>Windows</b><span>Windows (x64)</span></div><a href="#" class="btn btn-dark">İndir</a></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== SSS (beyaz levha) ===================== -->
-    <section class="sheet sheet-white" id="sss">
-      <div class="container narrow">
-        <h2 class="mega-title reveal"><em class="serif">Merak</em> <strong>edilenler.</strong></h2>
+    <!-- ===================== EKOSİSTEM / SENARYOLAR (beyaz levha) ===================== -->
+    <section class="sheet sheet-white" id="senaryolar" aria-labelledby="scenHead">
+      <div class="sec-head">
+        <h2 class="sec-title" id="scenHead"><img class="sec-mark" src="assets/img/logo.svg" alt="" width="36" height="36" /><span data-split>Üç araç, <em>tek hafıza.</em></span></h2>
+        <p class="sec-sub" data-split>Sıfırdan stüdyo kur, alıştığın editörü hızlandır ya da terminalden otomasyona geç.</p>
+      </div>
 
-        <div class="faq-list">
-          <details class="faq-item reveal">
-            <summary><span class="faq-no">01</span> AnkaSofia hangi platformlarda çalışır?<span class="faq-chev">+</span></summary>
-            <p>macOS 11.0 ve üzeri (Apple Silicon ve Intel) ile Windows 10/11 (x64) desteklenir. Linux yol haritasındadır.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary><span class="faq-no">02</span> Yapay zekâ için ek kurulum gerekir mi?<span class="faq-chev">+</span></summary>
-            <p>Hayır. IDE'yi kurup hesabınla giriş yaptığında ajan otomatik etkinleşir.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary><span class="faq-no">03</span> Figma tasarımlarımı nasıl içe aktarırım?<span class="faq-chev">+</span></summary>
-            <p>Tasarım panelinden "Figma'dan İçe Aktar"ı aç, bağlantıyı yapıştır, çerçeveyi seç. Kod üretimi otomatiktir.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary><span class="faq-no">04</span> Mevcut VS Code eklentilerim çalışır mı?<span class="faq-chev">+</span></summary>
-            <p>Evet. VS Code uyumlu eklenti mimarisi sayesinde ayar ve eklentilerini ilk açılışta içe aktarabilirsin.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary><span class="faq-no">05</span> Tek tıkla dağıtım hangi servisleri destekler?<span class="faq-chev">+</span></summary>
-            <p>Yerleşik arka uç servislerinin yanı sıra popüler bulut ve statik barındırma sağlayıcılarına bağlanabilirsin.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary><span class="faq-no">06</span> Yerel günlüklere nasıl ulaşırım?<span class="faq-chev">+</span></summary>
-            <p>Yardım menüsünden "Günlük Klasörünü Aç"ı seç; destek talebine güncel günlüğü eklemen yeterli.</p>
-          </details>
+      <div class="scen" id="scen">
+        <!-- Tıklanabilir 3 ürün kartı: ilgili sekmeye geçirir -->
+        <div class="scen-trio" aria-label="AnkaSofia araçları">
+          <button type="button" class="trio is-on" data-trio="0" aria-label="IDE Stüdyosu sekmesine geç"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-window"/></svg><b>IDE Stüdyosu</b></button>
+          <button type="button" class="trio" data-trio="1" aria-label="Editör Eklentisi sekmesine geç"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plug"/></svg><b>Eklenti</b></button>
+          <button type="button" class="trio" data-trio="2" aria-label="Terminal CLI sekmesine geç"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-terminal"/></svg><b>Terminal CLI</b></button>
+        </div>
+
+        <div class="scen-grid">
+          <div class="scen-left">
+            <div class="scen-tabs" role="tablist" aria-label="AnkaSofia çalışma modları">
+              <button class="scen-tab is-on" id="scenTab0" role="tab" aria-selected="true" aria-controls="scenBody0" data-s="0" data-roll>IDE Stüdyosu</button>
+              <button class="scen-tab" id="scenTab1" role="tab" aria-selected="false" aria-controls="scenBody1" data-s="1" data-roll tabindex="-1">Eklenti</button>
+              <button class="scen-tab" id="scenTab2" role="tab" aria-selected="false" aria-controls="scenBody2" data-s="2" data-roll tabindex="-1">CLI</button>
+            </div>
+
+            <div class="scen-panel is-on" id="scenBody0" role="tabpanel" aria-labelledby="scenTab0" data-s="0">
+              <p class="scen-kicker">01 · Tam Stüdyo</p>
+              <h3 class="scen-title">Fikirden yayına <em>bağımsız IDE</em></h3>
+              <p class="scen-ideal">Ürünü baştan sona tek pencerede planlamak, tasarlamak ve canlıya almak isteyen ekipler için.</p>
+              <ul class="scen-list">
+                <li>Doğal dilden gereksinim belgesi ve etkileşimli prototip</li>
+                <li>Figma çerçevelerinden temiz bileşen üretimi</li>
+                <li>Yerleşik veritabanı, kimlik doğrulama ve API katmanı</li>
+                <li>Tek tıkla paylaşılabilir sandbox yayını</li>
+              </ul>
+              <a href="#indir" class="sq-link"><span>IDE'yi İndir</span><span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+            </div>
+
+            <div class="scen-panel" id="scenBody1" role="tabpanel" aria-labelledby="scenTab1" data-s="1">
+              <p class="scen-kicker">02 · Editör Eklentisi</p>
+              <h3 class="scen-title">Alıştığın editörde <em>Anka Hafıza</em></h3>
+              <p class="scen-ideal">Mevcut VS Code düzenini ve eklentilerini koruyarak yapay zekâ hızı kazanmak isteyen geliştiriciler için.</p>
+              <ul class="scen-list">
+                <li>Proje yapısını tanıyan çok satırlı tamamlama</li>
+                <li>Çoklu dosyada kontrollü değişiklik önerileri</li>
+                <li>Kurumsal kılavuz ve API belgeleri için bilgi paneli</li>
+                <li>Mevcut VS Code kısayol ve eklentileriyle tam uyum</li>
+              </ul>
+              <a href="#indir" class="sq-link"><span>Eklentiyi İncele</span><span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+            </div>
+
+            <div class="scen-panel" id="scenBody2" role="tabpanel" aria-labelledby="scenTab2" data-s="2">
+              <p class="scen-kicker">03 · Terminal CLI</p>
+              <h3 class="scen-title">Komut satırında <em>otomatik akış</em></h3>
+              <p class="scen-ideal">CI/CD hatları, toplu kod dönüşümleri ve hızlı terminal görevleri için hafif komut aracı.</p>
+              <ul class="scen-list">
+                <li>Depo genelinde mimari analiz ve kod inceleme</li>
+                <li>Tek komutla test üretimi ve regresyon doğrulama</li>
+                <li>Git dalları arasında güvenli refactoring akışları</li>
+                <li>Ortam bağımsız önizleme ve dağıtım tetikleme</li>
+              </ul>
+              <a href="#indir" class="sq-link"><span>Başlarken</span><span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+            </div>
+          </div>
+
+          <div class="scen-right">
+            <div class="laptop">
+              <div class="laptop-screen">
+
+                <!-- 0: IDE Stüdyosu ekranları -->
+                <div class="scen-stage is-on" data-s="0">
+                  <article class="slide is-on">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>mimari-spec.md</span><b class="app-key">Plan</b></div>
+                      <div class="app-split">
+                        <div class="doc">
+                          <b>Randevu ve Fatura Paneli</b>
+                          <div class="doc-h">Kapsam</div><p>Takvim, müşteri kartı ve e-fatura akışı</p>
+                          <div class="doc-h">Modüller</div><p>Takvim → Müşteri → Tahsilat</p>
+                          <div class="doc-h">Doğrulama</div><p>Çakışan saatler anlık engellenir</p>
+                        </div>
+                        <div class="wire" aria-hidden="true"><i class="w-nav"></i><i class="w-hero"></i><i class="w-a"></i><i class="w-b"></i><i class="w-c"></i></div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="slide">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>Figma İçe Aktarım</span><b class="app-key">Token</b></div>
+                      <div class="app-split three">
+                        <div class="fig">
+                          <b>Randevu Kartı</b>
+                          <div class="fig-row"><span>Yerleşim</span><em>Dikey</em></div>
+                          <div class="fig-row"><span>Zemin</span><em><i style="background:#eef1ef"></i>#EEF1EF</em></div>
+                          <div class="fig-row"><span>Yarıçap</span><em>16px</em></div>
+                          <div class="frame" aria-hidden="true"><i></i><i></i></div>
+                        </div>
+                        <svg class="conv" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h30m-8-8 8 8-8 8"/></svg>
+                        <pre class="app-pre sm"><code><span class="k">&lt;RandevuKarti</span>
+  durum=<span class="s">"onayli"</span><span class="k">&gt;</span>
+  <span class="k">&lt;SaatEtiketi /&gt;</span>
+<span class="k">&lt;/RandevuKarti&gt;</span></code></pre>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="slide">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>Yayın Akışı</span><b class="app-key">Sandbox</b></div>
+                      <div class="app-split">
+                        <div class="dep">
+                          <div class="dep-row"><i class="ok"></i>Şema göçü</div>
+                          <div class="dep-row"><i class="ok"></i>Kimlik doğrulama</div>
+                          <div class="dep-row"><i class="ok"></i>API rotaları</div>
+                          <div class="dep-row"><i class="run"></i>Önizleme yayını</div>
+                        </div>
+                        <div class="dep-bar" aria-hidden="true"><i></i></div>
+                      </div>
+                      <div class="app-live"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Yayında · sandbox/randevu<em>Paylaş</em></div>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- 1: Editör Eklentisi ekranları -->
+                <div class="scen-stage" data-s="1">
+                  <article class="slide is-on">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>fatura.ts — AnkaSofia</span><b class="app-key">Tab ↹</b></div>
+                      <div class="app-main">
+                        <pre class="app-pre"><code><span class="k">export function</span> <span class="f">netTutar</span>(kalemler) {
+  <span class="c">// KDV ve indirim oranını uygula</span>
+  <span class="ghost">return araToplam(kalemler) * 1.2;</span><i class="cur"></i>
+}</code></pre>
+                        <div class="app-hint"><b>Tab</b> onayla · <b>Esc</b> geç</div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="slide">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>Çoklu Dosya Ajanı</span><b class="app-key">⌘⏎</b></div>
+                      <div class="app-modes"><span class="on">Ajan</span><span>Sohbet</span></div>
+                      <div class="app-flow">
+                        <div class="msg me">İptal edilen randevuya otomatik SMS ekle</div>
+                        <div class="msg ai"><i class="ok"></i>bildirim.ts güncellendi</div>
+                        <div class="msg ai"><i class="ok"></i>randevu.test.ts eklendi</div>
+                        <div class="msg ai"><i class="run"></i>6/6 test doğrulandı</div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="slide">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>Anka Hafıza Paneli</span></div>
+                      <div class="app-split">
+                        <div class="kb">
+                          <div class="kb-title">BAĞLAM</div>
+                          <div class="kb-row"><i class="ok"></i>Tasarım kuralları</div>
+                          <div class="kb-row"><i class="ok"></i>OpenAPI sözleşmesi</div>
+                          <div class="kb-row"><i class="run"></i>Depo dizini</div>
+                        </div>
+                        <div class="cmds">
+                          <div class="kb-title">KISAYOLLAR</div>
+                          <span>/planla</span><span>/test</span><span>/incele</span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- 2: Terminal CLI ekranları -->
+                <div class="scen-stage" data-s="2">
+                  <article class="slide is-on">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>zsh — anka plan</span><b class="app-key">CLI</b></div>
+                      <div class="app-main">
+                        <pre class="app-pre"><code><span class="k">$</span> anka plan <span class="s">"ödeme zaman aşımı kontrolü"</span>
+<span class="c">→ 4 dosya tarandı · 2 bağımlılık eşleşti</span>
+<span class="k">✓</span> src/odeme/webhook.ts
+<span class="k">✓</span> tests/odeme.spec.ts</code></pre>
+                        <div class="app-hint"><b>Enter</b> uygula · <b>d</b> farkı gör</div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="slide">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>zsh — anka review</span><b class="app-key">Diff</b></div>
+                      <div class="app-flow">
+                        <div class="msg me">$ anka review --branch feat/fatura</div>
+                        <div class="msg ai"><i class="ok"></i>Tip güvenliği doğrulandı</div>
+                        <div class="msg ai"><i class="ok"></i>1 sorgu N+1 riski giderildi</div>
+                        <div class="msg ai"><i class="ok"></i>PR özeti hazırlandı</div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="slide">
+                    <div class="app">
+                      <div class="app-bar"><i></i><i></i><i></i><span>zsh — anka ship</span><b class="app-key">CI</b></div>
+                      <div class="app-split">
+                        <div class="dep">
+                          <div class="dep-row"><i class="ok"></i>Lint &amp; tip kontrol</div>
+                          <div class="dep-row"><i class="ok"></i>Üretim paketi</div>
+                          <div class="dep-row"><i class="ok"></i>Sağlık yoklaması</div>
+                        </div>
+                        <div class="dep-bar" aria-hidden="true"><i></i></div>
+                      </div>
+                      <div class="app-live"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Sürüm #42 yayınlandı<em>Günlük</em></div>
+                    </div>
+                  </article>
+                </div>
+
+              </div>
+              <div class="laptop-base" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scen-controls">
+          <button class="scen-play" id="scenPlay" aria-label="Otomatik geçişi duraklat" aria-pressed="true"><svg class="ic-pause" viewBox="0 0 24 24"><use href="#i-pause"/></svg><svg class="ic-play" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+          <div class="scen-dots" id="scenDots" role="group" aria-label="Ekranlar">
+            <button class="scen-dot is-on" aria-label="1. ekran"></button>
+            <button class="scen-dot" aria-label="2. ekran"></button>
+            <button class="scen-dot" aria-label="3. ekran"></button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== SON ÇAĞRI (lavanta) ===================== -->
-    <section class="sheet sheet-lavender cta-final">
-      <div class="container center">
-        <h2 class="mega-title reveal"><em class="serif">Geliştirme sürecini</em><br /><strong>dönüştürmeye hazır mısın?</strong></h2>
-        <p class="section-sub reveal">Binlerce geliştirici kodlama deneyimini şimdiden yeniledi.</p>
-        <a href="#indir" class="btn btn-mint btn-lg reveal">AnkaSofia'yı Edin <span class="arrow">↗</span></a>
+    <!-- ===================== AKIŞ / AŞAMALAR (beyaz levha) ===================== -->
+    <section class="sheet sheet-white stages" id="asamalar" aria-labelledby="stHead">
+      <div class="wrap">
+        <div class="st-head">
+          <div class="st-head-text">
+            <h2 class="sec-title left" id="stHead"><img class="sec-mark" src="assets/img/logo.svg" alt="" width="36" height="36" /><span data-split>Fikirden yayına, <em>dört durak.</em></span></h2>
+            <p class="sec-sub left" data-split>Her aşama bir sonrakinin bağlamını taşır; tekrar anlatmaya gerek kalmaz.</p>
+          </div>
+          <div class="st-head-cta" data-reveal>
+            <a href="#indir" class="btn-special">
+              <span class="bs-prefix"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-feather"/></svg></span>
+              <span class="bs-text">AnkaSofia IDE'yi İndir</span>
+              <span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+          <div class="st-head-art">
+            <span class="st-count" id="stCount" aria-live="polite">01 / 04</span>
+            <div class="st-arrows" id="stArrows">
+              <button class="arrow-btn" id="stPrev" aria-label="Önceki durak" disabled><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+              <button class="arrow-btn" id="stNext" aria-label="Sonraki durak"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-viewport">
+          <div class="st-track" id="stTrack" tabindex="0" aria-label="Geliştirme durakları">
+            <article class="st-card" data-reveal style="--i:0">
+              <span class="st-step">01</span>
+              <h3 class="st-name">Keşif ve Mimari</h3>
+              <div class="st-visual">
+                <div class="app app-mini">
+                  <div class="app-bar"><i></i><i></i><i></i><span>mimari.md</span></div>
+                  <div class="app-split">
+                    <div class="doc"><div class="doc-h">Kapsam</div><p>Ham fikri net veri ve ekran planına çevir</p><div class="doc-h">Kabul</div><p>Etkileşimli taslak anında oluşur</p></div>
+                    <div class="wire" aria-hidden="true"><i class="w-nav"></i><i class="w-hero"></i><i class="w-a"></i><i class="w-b"></i><i class="w-c"></i></div>
+                  </div>
+                </div>
+              </div>
+              <p>Dağınık notları yapılandırılmış gereksinim belgesine ve veri modeline dönüştür; kod yazmadan önce akışı gör.</p>
+            </article>
+
+            <article class="st-card" data-reveal style="--i:1">
+              <span class="st-step">02</span>
+              <h3 class="st-name">Tasarım ve Arayüz</h3>
+              <div class="st-visual">
+                <div class="app app-mini">
+                  <div class="app-bar"><i></i><i></i><i></i><span>RandevuKarti.tsx</span></div>
+                  <div class="app-split">
+                    <pre class="app-pre sm"><code><span class="k">&lt;RandevuKarti</span>
+  durum=<span class="s">"aktif"</span><span class="k">&gt;</span>
+  <span class="k">&lt;Saat /&gt;</span>
+<span class="k">&lt;/RandevuKarti&gt;</span></code></pre>
+                    <div class="wire" aria-hidden="true"><i class="w-img"></i><i class="w-a"></i><i class="w-b"></i></div>
+                  </div>
+                </div>
+              </div>
+              <p>Figma çerçevelerini tasarım token'larıyla içe aktar; önizlemede seçip doğal dille stil ve yerleşim düzelt.</p>
+            </article>
+
+            <article class="st-card" data-reveal style="--i:2">
+              <span class="st-step">03</span>
+              <h3 class="st-name">Kodlama ve Test</h3>
+              <div class="st-visual">
+                <div class="app app-mini">
+                  <div class="app-bar"><i></i><i></i><i></i><span>odeme.spec.ts</span></div>
+                  <div class="dep">
+                    <div class="dep-row"><i class="ok"></i>Tip doğrulama</div>
+                    <div class="dep-row"><i class="ok"></i>12/12 birim test</div>
+                  </div>
+                  <div class="app-live"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>DOM &amp; API eşzamanlı<em>Fark</em></div>
+                </div>
+              </div>
+              <p>Ön yüz, arka uç ve testler aynı bağlamda güncellenir; hassas DOM hata ayıklama ile sorunlar erken yakalanır.</p>
+            </article>
+
+            <article class="st-card" data-reveal style="--i:3">
+              <span class="st-step">04</span>
+              <h3 class="st-name">Yayın ve Doğrulama</h3>
+              <div class="st-visual">
+                <div class="app app-mini">
+                  <div class="app-bar"><i></i><i></i><i></i><span>Yayın</span></div>
+                  <div class="dep">
+                    <div class="dep-row"><i class="ok"></i>Derleme tamam</div>
+                    <div class="dep-row"><i class="ok"></i>Sandbox bağlantısı</div>
+                  </div>
+                  <div class="app-live"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Ekiple paylaşıma hazır<em>Kopyala</em></div>
+                </div>
+              </div>
+              <p>Tek tıkla izole sandbox ortamına çıkar, bağlantıyı ekiple paylaş ve canlı geri bildirimi doğrudan koda yansıt.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== YETENEKLER / ÖZELLİKLER (siyah) ===================== -->
+    <section class="feat" id="ozellikler" aria-labelledby="featHead">
+      <div class="wrap">
+        <h2 class="big-title" id="featHead" data-split>Kontrol sende,<br />hız <em>senden yana.</em></h2>
+        <p class="big-sub" data-split>Kod kalitesinden ödün vermeden üretimi hızlandıran dört çekirdek motor.</p>
+
+        <div class="feat-grid" id="feat">
+          <div class="feat-list" role="tablist" aria-label="Çekirdek yetenekler" aria-orientation="vertical">
+            <button class="feat-item is-on" id="featTab0" role="tab" aria-selected="true" aria-controls="featPane0" data-f="0">
+              <span class="feat-no">01</span>
+              <span class="feat-body"><span class="feat-name">Proje hafızası ve mimari bağlam</span><span class="feat-desc">Kod tabanını, şemaları ve ekip kurallarını okuyarak projene özgü tutarlı değişiklikler üretir.</span></span>
+              <span class="feat-bar" aria-hidden="true"></span>
+            </button>
+            <button class="feat-item" id="featTab1" role="tab" aria-selected="false" aria-controls="featPane1" data-f="1" tabindex="-1">
+              <span class="feat-no">02</span>
+              <span class="feat-body"><span class="feat-name">Figma'dan üretime hazır bileşenler</span><span class="feat-desc">Tasarım çerçevelerini otomatik yerleşim ve okunaklı bileşen koduna pikseli pikseline çevirir.</span></span>
+              <span class="feat-bar" aria-hidden="true"></span>
+            </button>
+            <button class="feat-item" id="featTab2" role="tab" aria-selected="false" aria-controls="featPane2" data-f="2" tabindex="-1">
+              <span class="feat-no">03</span>
+              <span class="feat-body"><span class="feat-name">Canlı önizleme ve görsel düzenleme</span><span class="feat-desc">Önizlemede öğeyi seç, doğal dille düzelt; stil ve kaynak kod aynı anda güncellenir.</span></span>
+              <span class="feat-bar" aria-hidden="true"></span>
+            </button>
+            <button class="feat-item" id="featTab3" role="tab" aria-selected="false" aria-controls="featPane3" data-f="3" tabindex="-1">
+              <span class="feat-no">04</span>
+              <span class="feat-body"><span class="feat-name">Yerleşik arka uç, tek tıkla dağıtım</span><span class="feat-desc">Veritabanı, kimlik doğrulama ve API rotaları yerleşik; uygulaman birkaç adımda sandbox'ta canlı.</span></span>
+              <span class="feat-bar" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="feat-stage">
+            <!-- Sahne 1: Proje hafızası & akış -->
+            <div class="feat-pane is-on" id="featPane0" role="tabpanel" aria-labelledby="featTab0" data-f="0">
+              <svg class="fs" viewBox="0 0 560 400" role="img" aria-label="Doğal dil isteği proje hafızasıyla analiz, tasarım, kod, test ve yayın adımlarından geçer">
+                <g aria-hidden="true">
+                <rect class="fx" x="28" y="28" width="388" height="76" rx="16"/>
+                <path class="fflame" d="M68 50c1.6 4.2 6.4 5.8 6.4 11.8a6.4 6.4 0 1 1-12.8 0c0-2 .7-3.7 2-5.3.3 1.7 1.3 2.9 2.8 3.6.9-2.1 1.7-6 1.6-10.1z"/>
+                <text class="ft" x="96" y="72">"Randevu ve fatura modülü ekle"</text>
+                <path class="fd" d="M164 104c0 70-112 70-112 144"/>
+                <path class="fl" d="M52 272H508"/>
+                <path class="fl-flow" d="M52 272H508"/>
+                <g class="fn" style="--i:0" transform="translate(52 272)"><circle r="22"/><path class="fc" d="m-8 0 6 6L9-7"/></g>
+                <g class="fn" style="--i:1" transform="translate(166 272)"><circle r="22"/><path class="fc" d="m-8 0 6 6L9-7"/></g>
+                <g class="fn" style="--i:2" transform="translate(280 272)"><circle r="22"/><path class="fc" d="m-8 0 6 6L9-7"/></g>
+                <g class="fn" style="--i:3" transform="translate(394 272)"><circle r="22"/><path class="fc" d="m-8 0 6 6L9-7"/></g>
+                <g class="fn" style="--i:4" transform="translate(508 272)"><circle r="22"/><path class="fc" d="m-8 0 6 6L9-7"/></g>
+                <text class="tg mid" x="52" y="322">Hafıza</text>
+                <text class="tg mid" x="166" y="322">Şema</text>
+                <text class="tg mid" x="280" y="322">Arayüz</text>
+                <text class="tg mid" x="394" y="322">Test</text>
+                <text class="tg mid" x="508" y="322">Yayın</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Sahne 2: Figma'dan bileşene -->
+            <div class="feat-pane" id="featPane1" role="tabpanel" aria-labelledby="featTab1" data-f="1">
+              <svg class="fs" viewBox="0 0 560 400" role="img" aria-label="Tasarım çerçevesi temiz ve okunaklı bileşen koduna dönüştürülür">
+                <g aria-hidden="true">
+                <rect class="fx" x="32" y="52" width="224" height="288" rx="16"/>
+                <text class="ft" x="56" y="90">Randevu Kartı</text>
+                <text class="ft sm" x="56" y="132">Yerleşim</text><text class="tg sm" x="232" y="132" text-anchor="end">Dikey</text>
+                <text class="ft sm" x="56" y="158">Zemin</text><rect class="s3-swatch" x="148" y="148" width="12" height="12" rx="3" fill="#eef1ef"/><text class="tg sm" x="232" y="158" text-anchor="end">#EEF1EF</text>
+                <text class="ft sm" x="56" y="184">Köşe</text><text class="tg sm" x="232" y="184" text-anchor="end">16px</text>
+                <rect x="56" y="208" width="176" height="112" rx="12" fill="#14161b" stroke="#2a2d35"/>
+                <rect x="72" y="224" width="80" height="56" rx="8" fill="#1f222a"/>
+                <rect x="162" y="228" width="54" height="8" rx="4" fill="#2a2d35"/><rect x="162" y="244" width="38" height="8" rx="4" fill="#2a2d35"/>
+                <rect x="72" y="292" width="64" height="16" rx="8" fill="#00dc82"/>
+                <path class="fl-flow" d="M266 196h62"/><path class="fa" d="m326 186 10 10-10 10"/>
+                <rect class="fx" x="348" y="52" width="180" height="288" rx="16"/>
+                <circle cx="372" cy="78" r="4" fill="#2f323b"/><circle cx="386" cy="78" r="4" fill="#2f323b"/><circle cx="400" cy="78" r="4" fill="#2f323b"/>
+                <text class="fcode" x="372" y="122"><tspan class="mint">&lt;RandevuKarti</tspan></text>
+                <text class="fcode" x="388" y="150"><tspan class="fy">durum</tspan><tspan>=</tspan><tspan class="fg">"aktif"</tspan><tspan class="mint">&gt;</tspan></text>
+                <text class="fcode" x="388" y="178"><tspan class="mint">&lt;Saat /&gt;</tspan></text>
+                <text class="fcode" x="372" y="206"><tspan class="mint">&lt;/RandevuKarti&gt;</tspan></text>
+                <text class="tg sm" x="372" y="256">Tasarımdan koda</text>
+                <rect x="372" y="270" width="132" height="8" rx="4" fill="#1d1f26"/><rect class="fprog" x="372" y="270" width="132" height="8" rx="4"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Sahne 3: Canlı önizleme & düzenleme -->
+            <div class="feat-pane" id="featPane2" role="tabpanel" aria-labelledby="featTab2" data-f="2">
+              <svg class="fs" viewBox="0 0 560 400" role="img" aria-label="Önizlemede doğal dille yapılan stil değişikliği bileşene anında uygulanır">
+                <g aria-hidden="true">
+                <rect class="fx tile" x="32" y="56" width="120" height="120" rx="14"/><rect class="fbtn" x="52" y="100" width="80" height="32" rx="16"/><text class="fdark mid" x="92" y="120">Onayla</text>
+                <rect class="fx tile" x="168" y="56" width="120" height="120" rx="14"/><rect x="188" y="100" width="80" height="32" rx="10" fill="#14161b" stroke="#2f323b"/><rect x="198" y="113" width="36" height="6" rx="3" fill="#3a3d46"/>
+                <rect class="fx tile" x="32" y="192" width="120" height="120" rx="14"/><rect x="52" y="212" width="80" height="40" rx="8" fill="#1f222a"/><rect x="52" y="262" width="52" height="8" rx="4" fill="#3a3d46"/><rect x="52" y="278" width="34" height="8" rx="4" fill="#2a2d35"/>
+                <rect class="fx tile" x="168" y="192" width="120" height="120" rx="14"/><circle cx="204" cy="252" r="16" fill="#00dc82"/><rect x="228" y="240" width="44" height="8" rx="4" fill="#3a3d46"/><rect x="228" y="256" width="32" height="8" rx="4" fill="#2a2d35"/>
+                <rect class="fx" x="320" y="56" width="208" height="256" rx="16"/>
+                <text class="ft" x="344" y="92">Canlı düzenleme</text>
+                <rect class="s4-bubble" x="344" y="110" width="160" height="44" rx="12" fill="#00dc82"/>
+                <text class="fdark s4-text" x="360" y="138">Butonu nane yap</text>
+                <rect x="344" y="180" width="28" height="28" rx="8" fill="#00dc82"/><rect x="380" y="180" width="28" height="28" rx="8" fill="#191a23" stroke="#2f323b"/><rect x="416" y="180" width="28" height="28" rx="8" fill="#eef1ef"/><rect x="452" y="180" width="28" height="28" rx="8" fill="#191a23" stroke="#2f323b"/>
+                <path class="fl-flow" d="M320 230H170V180"/><path class="fa" d="m160 190 10-10 10 10"/>
+                <text class="tg sm" x="344" y="256">Anında uygulanır</text>
+                <text class="tg sm" x="344" y="282">Kod eşzamanlı güncellenir</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Sahne 4: Yerleşik arka uç & tek tıkla dağıtım -->
+            <div class="feat-pane" id="featPane3" role="tabpanel" aria-labelledby="featTab3" data-f="3">
+              <svg class="fs" viewBox="0 0 560 400" role="img" aria-label="Veritabanı, kimlik doğrulama ve API servisleri tek tıkla yayına alınır">
+                <g aria-hidden="true">
+                <rect class="fx s2-card" x="32" y="60" width="212" height="72" rx="14"/><circle class="fi" cx="68" cy="88" r="7"/><text class="ft" x="96" y="92">Veritabanı</text><text class="tg sm" x="96" y="112">Hazır</text>
+                <rect class="fx s2-card" x="32" y="150" width="212" height="72" rx="14"/><circle class="fi" cx="68" cy="178" r="7"/><text class="ft" x="96" y="182">Kimlik doğrulama</text><text class="tg sm" x="96" y="202">Hazır</text>
+                <rect class="fx s2-card" x="32" y="240" width="212" height="72" rx="14"/><circle class="fi" cx="68" cy="268" r="7"/><text class="ft" x="96" y="272">API Rotaları</text><text class="tg sm" x="96" y="292">Hazır</text>
+                <path class="fl-flow s2-arrow" d="M258 186h62"/><path class="fa s2-arrow" d="m318 176 10 10-10 10"/>
+                <rect class="fx" x="352" y="60" width="176" height="252" rx="18"/>
+                <text class="ft" x="376" y="96">Sandbox Yayın</text>
+                <rect x="376" y="112" width="128" height="8" rx="4" fill="#1d1f26"/>
+                <rect class="fprog" x="376" y="112" width="128" height="8" rx="4"/>
+                <!-- Yükselen stilize anka oku -->
+                <g class="frocket" transform="translate(440 210)">
+                  <path d="M0-54 L26 12 L0-4 L-26 12 Z" fill="#f4f6f8"/>
+                  <path d="M0-14 L34 26 L0 8 L-34 26 Z" fill="#00dc82"/>
+                  <path class="ffire" d="M-8 16 H8 L0 44 Z" fill="#7bffc8"/>
+                </g>
+                <text class="ft mint mid" x="440" y="298">Canlıda</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== İNDİR (beyaz levha) ===================== -->
+    <section class="sheet sheet-white dl" id="indir" aria-labelledby="dlHead">
+      <div class="sec-head left-text">
+        <h2 class="sec-title left" id="dlHead"><img class="sec-mark" src="assets/img/logo.svg" alt="" width="36" height="36" /><span data-split>AnkaSofia'yı <em>indir.</em></span></h2>
+        <p class="sec-sub left" data-split>macOS ve Windows için masaüstü kurulumları hazır.</p>
+      </div>
+      <div class="dl-grid">
+        <article class="dl-card" data-os="mac" data-reveal style="--i:0">
+          <div class="dl-card-head"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laptop"/></svg><h3>macOS 11.0+</h3><span class="os-chip">Sisteminiz için</span></div>
+          <div class="dl-row"><div><b>Apple Silicon</b><span>.dmg kurulum paketi (ARM64)</span></div><a href="#" class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
+          <div class="dl-row"><div><b>Intel Mac</b><span>.dmg kurulum paketi (x64)</span></div><a href="#" class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
+        </article>
+        <article class="dl-card" data-os="win" data-reveal style="--i:1">
+          <div class="dl-card-head"><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-desktop"/></svg><h3>Windows 10, 11</h3><span class="os-chip">Sisteminiz için</span></div>
+          <div class="dl-row"><div><b>Windows (x64)</b><span>Masaüstü kurulum sihirbazı</span></div><a href="#" class="btn-special sm"><span class="bs-text">İndir</span><span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
+          <p class="dl-note">VS Code ayarlarını ilk açılışta içe aktarabilirsin. Linux desteği yol haritasındadır.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== SSS (siyah) ===================== -->
+    <section class="faq" id="sss" aria-labelledby="faqHead">
+      <div class="wrap">
+        <h2 class="big-title" id="faqHead" data-split>Merak <em>edilenler.</em></h2>
+        <dl class="faq-grid">
+          <div class="faq-item" data-reveal style="--i:0"><dt><span class="faq-no">01</span>AnkaSofia hangi platformlarda çalışır?</dt><dd>macOS 11.0 ve üzeri (Apple Silicon ve Intel) ile Windows 10/11 (x64) desteklenir. Linux desteği yol haritasındadır.</dd></div>
+          <div class="faq-item" data-reveal style="--i:1"><dt><span class="faq-no">02</span>Yapay zekâ için ek kurulum gerekir mi?</dt><dd>Hayır. IDE'yi kurup hesabınla oturum açtığında Sofia ajanı ek yapılandırma istemeden etkinleşir.</dd></div>
+          <div class="faq-item" data-reveal style="--i:2"><dt><span class="faq-no">03</span>Figma tasarımlarımı nasıl içe aktarırım?</dt><dd>Tasarım panelinden "Figma'dan İçe Aktar"ı aç, bağlantıyı yapıştır ve çerçeveyi seç; bileşen kodu otomatik üretilir.</dd></div>
+          <div class="faq-item" data-reveal style="--i:0"><dt><span class="faq-no">04</span>Mevcut VS Code eklentilerim çalışır mı?</dt><dd>Evet. VS Code uyumlu eklenti mimarisi sayesinde tema, kısayol ve eklentilerini ilk açılışta tek adımda aktarabilirsin.</dd></div>
+          <div class="faq-item" data-reveal style="--i:1"><dt><span class="faq-no">05</span>Tek tıkla dağıtım hangi servisleri destekler?</dt><dd>Yerleşik arka uç servislerinin yanı sıra popüler bulut ve statik barındırma sağlayıcılarına doğrudan bağlanabilirsin.</dd></div>
+          <div class="faq-item" data-reveal style="--i:2"><dt><span class="faq-no">06</span>Yerel günlüklere nasıl ulaşırım?</dt><dd>Yardım menüsünden "Günlük Klasörünü Aç" seçeneğini kullan; destek talebine güncel günlük dosyasını eklemen yeterli.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== SON ÇAĞRI (nane bandı) ===================== -->
+    <section class="cta" aria-labelledby="ctaHead">
+      <div class="wrap">
+        <div class="cta-grid">
+          <div class="cta-left">
+            <h2 class="cta-title" id="ctaHead" data-split>Bir sonraki ürününü <em>AnkaSofia</em> ile başlat.</h2>
+            <p class="cta-sub" data-split>Kurulum dakikalar sürer; ilk çalışan prototipin aynı gün ekibinle paylaşılır.</p>
+            <a href="#indir" class="btn-special" data-reveal>
+              <span class="bs-prefix"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-feather"/></svg></span>
+              <span class="bs-text">AnkaSofia'yı Edin</span>
+              <span class="bs-arrow" aria-hidden="true"><svg class="a1" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg class="a2" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+          <div class="cta-art" data-full-bleed aria-hidden="true">
+            <svg class="cta-svg" viewBox="0 0 720 380" preserveAspectRatio="xMidYMid slice">
+              <!-- Mimari ufuk halkaları -->
+              <circle cx="490" cy="195" r="245" fill="none" stroke="rgba(25,26,35,0.10)" stroke-width="1.2" stroke-dasharray="4 10"/>
+              <circle cx="490" cy="195" r="175" fill="none" stroke="rgba(0,122,76,0.20)" stroke-width="1.2"/>
+              <ellipse cx="490" cy="195" rx="260" ry="74" transform="rotate(-18 490 195)" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
+
+              <!-- Yükselen heykelsi Anka silüeti (koyu mürekkep + nane ışık kenarı) -->
+              <g class="cta-float" transform="translate(244 -2) scale(0.72)">
+                <!-- Kuyruk kurdeleleri -->
+                <path fill="url(#cta-blade)" opacity=".35" d="M234 316 C188 352 132 372 78 394 C58 402 44 414 34 432 C56 418 78 410 108 402 C156 388 202 364 242 330 Z"/>
+                <path fill="url(#cta-blade-light)" opacity=".75" d="M244 324 C206 376 164 422 114 462 C96 476 80 486 64 494 C88 486 112 474 136 456 C184 420 222 376 252 332 Z"/>
+                <!-- Arka kanat -->
+                <path fill="#191a23" opacity=".22" d="M312 222 C292 162 248 112 178 66 C214 122 242 166 264 212 Z"/>
+                <!-- Gövde -->
+                <path fill="url(#cta-body)" d="M214 342 C256 320 294 290 326 246 C342 224 356 200 370 180 C376 168 388 162 400 164 C409 165 415 170 426 177 L406 184 C401 193 391 200 380 203 C362 226 346 254 326 280 C294 322 252 346 214 342 Z"/>
+                <path fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round" d="M276 296 C312 264 342 228 370 184"/>
+                <!-- Taç -->
+                <path fill="#191a23" d="M376 168 C362 140 344 116 314 96 C334 124 352 146 364 172 Z"/>
+                <path fill="#007a4c" d="M386 164 C382 134 372 108 352 84 C362 114 370 138 374 166 Z"/>
+                <!-- Ana kanat yaprakları -->
+                <path fill="url(#cta-blade-light)" opacity=".26" d="M312 224 C290 162 252 126 208 112 C180 144 156 176 142 214 C186 244 232 268 272 278 Z"/>
+                <path fill="url(#cta-blade-light)" d="M322 222 C314 146 280 78 210 22 C240 94 264 156 282 216 Z"/>
+                <path fill="url(#cta-blade)" d="M308 232 C282 162 232 102 150 56 C192 122 232 178 270 234 Z"/>
+                <path fill="url(#cta-blade-light)" opacity=".92" d="M296 246 C246 188 182 144 96 114 C150 168 206 210 262 252 Z"/>
+                <path fill="url(#cta-blade)" opacity=".88" d="M284 262 C220 222 150 194 68 184 C128 224 190 254 254 274 Z"/>
+                <path fill="#191a23" opacity=".68" d="M272 278 C216 262 158 256 102 262 C156 282 210 294 256 292 Z"/>
+              </g>
+
+              <path class="cta-star" d="M640 72l3.5 10.5 10.5 3.5-10.5 3.5-3.5 10.5-3.5-10.5-10.5-3.5 10.5-3.5z" fill="#191a23"/>
+              <path class="cta-star s2" d="M320 96l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z" fill="#007a4c"/>
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ===================== FOOTER (siyah + dev yazı) ===================== -->
+  <!-- ===================== FOOTER (siyah) ===================== -->
   <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-col footer-brand">
-        <a href="#top" class="brand"><img src="assets/img/logo.svg" alt="AnkaSofia" class="brand-logo" /><span class="brand-name">AnkaSofia</span></a>
-        <p class="footer-tag">Fikirden yayına, tek ortamda.</p>
+    <div class="wrap">
+      <div class="footer-head">
+        <a href="#top" class="brand" aria-label="AnkaSofia ana sayfa">
+          <img src="assets/img/logo.svg" alt="" width="34" height="34" class="brand-mark" />
+          <span class="brand-text">AnkaSofia</span>
+        </a>
+        <p class="footer-tag">Fikirden yayına, kendi akışında.</p>
+        <a href="#top" class="to-top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg><span data-roll aria-hidden="true">Başa dön</span></a>
       </div>
-      <div class="footer-col"><h4>Yasal</h4><ul><li><a href="#">Gizlilik Politikası</a></li><li><a href="#">Hizmet Şartları</a></li><li><a href="#">Kurumsal Gizlilik</a></li></ul></div>
-      <div class="footer-col"><h4>Dokümanlar</h4><ul><li><a href="#">IDE Dokümanları</a></li><li><a href="#">CLI Dokümanları</a></li></ul></div>
-      <div class="footer-col"><h4>İndir</h4><ul><li><a href="#indir">IDE'yi İndir</a></li><li><a href="#">CLI'yi İndir</a></li></ul></div>
-      <div class="footer-col"><h4>İletişim</h4><ul><li><a href="#">Öneri ve Geri Bildirim</a></li><li><a href="#">İş Ortaklığı</a></li></ul></div>
-    </div>
-    <div class="wordmark" aria-hidden="true">ANKASOFIA</div>
-    <div class="container footer-bottom">
-      <p>Copyright © 2026 AnkaSofia. Tüm hakları saklıdır.</p>
+      <div class="footer-grid">
+        <div class="footer-col" data-reveal style="--i:0"><h3>Yasal</h3><ul><li><a href="#">Gizlilik Politikası</a></li><li><a href="#">Hizmet Şartları</a></li><li><a href="#">Kurumsal Gizlilik</a></li></ul></div>
+        <div class="footer-col" data-reveal style="--i:1"><h3>Dokümanlar</h3><ul><li><a href="#">IDE Dokümanları</a></li><li><a href="#">CLI Dokümanları</a></li></ul></div>
+        <div class="footer-col" data-reveal style="--i:2"><h3>İndir</h3><ul><li><a href="#indir">IDE'yi İndir</a></li><li><a href="#">CLI'yi İndir</a></li></ul></div>
+        <div class="footer-col" data-reveal style="--i:3"><h3>İletişim</h3><ul><li><a href="#">Öneri ve Geri Bildirim</a></li><li><a href="#">İş Ortaklığı</a></li></ul></div>
+      </div>
+      <div class="wordmark" id="wordmark" aria-hidden="true"><span style="--i:0">A</span><span style="--i:1">N</span><span style="--i:2">K</span><span style="--i:3">A</span><span style="--i:4">S</span><span style="--i:5">O</span><span style="--i:6">F</span><span style="--i:7">I</span><span style="--i:8">A</span></div>
+      <div class="footer-bottom">
+        <p>Copyright © 2026 AnkaSofia. Tüm hakları saklıdır.</p>
+      </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
