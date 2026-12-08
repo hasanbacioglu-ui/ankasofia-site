@@ -247,7 +247,7 @@ em, .sw-em {
   column-gap: clamp(24px, 4.2vw, 64px);
   max-width: var(--max); margin-inline: auto; padding: 56px var(--gutter) 112px;
 }
-.hero-side { position: relative; z-index: 8; }
+.hero-side { position: static; }
 
 /* dağınık kavram bulutu */
 .word-cloud { position: relative; width: 310px; max-width: 100%; height: 290px; margin-top: 8px; }
@@ -263,7 +263,7 @@ em, .sw-em {
 @keyframes cloudFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 
 /* Sofia karakter sahnesi */
-.hero-stage { position: absolute; left: -34px; bottom: -104px; width: 432px; height: 446px; pointer-events: none; }
+.hero-stage { position: absolute; right: var(--gutter); top: 44px; z-index: 8; width: 300px; height: 330px; pointer-events: none; }
 .stage-glow {
   position: absolute; left: 50%; bottom: 26px; width: 300px; height: 76px; transform: translateX(-50%);
   background: radial-gradient(50% 50% at 50% 50%, rgba(0, 220, 130, 0.28), transparent 72%);
@@ -278,7 +278,7 @@ em, .sw-em {
 .sofia-orbits, .sofia-sparks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sofia-float { position: absolute; inset: 0; animation: sofiaFloat 6.8s ease-in-out infinite; transform-origin: 50% 88%; }
 .sofia-character {
-  position: absolute; left: 50%; bottom: -4px; width: auto; height: 510px; max-width: none;
+  position: absolute; left: 50%; bottom: -4px; width: auto; height: 370px; max-width: none;
   transform: translateX(-50%); filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.48));
 }
 @keyframes sofiaFloat { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(-11px) rotate(0.6deg); } }
@@ -295,6 +295,7 @@ em, .sw-em {
 
 /* sağ blok */
 .hero-main { position: relative; z-index: 9; display: flex; flex-direction: column; gap: 52px; }
+.hero-title, .type-line, .hero-actions { margin-right: clamp(140px, 16vw, 230px); }
 .hero-title {
   font-family: var(--display); font-weight: 600;
   font-size: clamp(32px, 3vw, 44px); line-height: 1.18; letter-spacing: -0.025em;
@@ -921,13 +922,22 @@ html:not(.js) .feat-pane { display: block; }
 }
 .site-notice.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* Sofia sahnesinin duyarlı ölçüleri */
+/* Sofia sahnesinin duyarlı yerleşimi */
 @media (max-width: 1200px) {
-  .sofia-character { height: 340px; }
+  .hero-stage { position: absolute; top: 32px; right: var(--gutter); left: auto; bottom: auto; width: 230px; height: 240px; margin: 0; }
+  .hero-main { padding-right: 0; }
+  .hero-title, .type-line, .hero-actions { margin-right: 190px; }
+  .sofia-character { height: 265px; }
+  .stage-glow { width: 160px; }
   .cta-sofia { right: 18%; height: 330px; }
 }
 @media (max-width: 560px) {
-  .sofia-character { height: 285px; }
+  .hero-stage { top: 20px; right: 16px; width: 132px; height: 140px; }
+  .hero-main { padding-right: 0; }
+  .hero-title, .type-line { margin-right: 0; padding-right: 112px; }
+  .hero-actions { margin-right: 0; }
+  .sofia-character { height: 155px; }
+  .stage-glow { width: 120px; }
   .cta-sofia { right: 10%; bottom: -8px; height: 250px; }
 }
 
